@@ -522,7 +522,7 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.56.0";
+var APP_VERSION = "2.58.1";
 var APP_BUILD = "26/12/2026";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -13595,6 +13595,93 @@ ouvrir:function(o,c){onglet=o;cl=c;init();document.body.appendChild(box);voir()}
 produire:function(o,H,v){cl=H.classe;init();var t=T[o],E=Object.assign({},H);E.annee=E.annee||"2026 - 2027";AN=parseInt(E.annee,10)||AN;if(!v)E.ep=E.ep||D.ecole;
 oPW("<div class='unepage'>"+bHdr(E)+bTit(o==="reg"?"RÈGLEMENT INTÉRIEUR DE LA CLASSE":t[1],E.annee)+t[2](v)+"</div>",t[3])}
 };
+})();
+</script>
+<script>
+// ═══ Générateur de codes d'activation (administrateur seulement) ═══
+// La clé secrète est ici CHIFFRÉE : elle ne s'ouvre qu'avec la phrase secrète du propriétaire,
+// puis reste sur l'appareil sous une forme que la page peut utiliser mais pas recopier.
+(function () {
+  var COFFRE = {"sel": "oTa5AADXiF+mNF/w41WU0A==", "iv": "8Wv91HJRq/iMiLCa", "data": "QSQBsf8h0S6kbjgSWCKar85IphR8ouBZbZ9tCiul+xMSDhKq0RT4MRke9/8JBg+ubZHlBqO1rWYXSiF7jO0a3DhQ64bbXNFL99dmS7eQZvpF/8ve/lAI0UWOy/jt2QzSwIIxuaUDDWdo5BWCZ2H+gO6+f1RKhZv+U2C22vbTh5COTNXlYNvZ0OedTevGJtwg11nbgx75iTCmpBEbWGIyS8m77TjBMmut70rRMucJRkgOGDRLs9cZGnmHwYvh9FRK"};
+  var ALGO = { name: "ECDSA", namedCurve: "P-256" };
+  function admin() { try { return JSON.parse(sessionStorage.getItem("gn_sess")).role === "admin"; } catch (e) { return false; } }
+  function coffre(mode, action) {
+    return new Promise(function (ok, non) {
+      var o = indexedDB.open("saram_gen", 1);
+      o.onupgradeneeded = function () { o.result.createObjectStore("cle"); };
+      o.onerror = function () { non(o.error); };
+      o.onsuccess = function () {
+        var t = o.result.transaction("cle", mode), r = action(t.objectStore("cle"));
+        t.oncomplete = function () { ok(r.result); o.result.close(); };
+        t.onerror = function () { non(t.error); };
+      };
+    });
+  }
+  async function ouvrir() {
+    if (!admin() || document.getElementById("gen")) return;
+    var cle = null;
+    try { cle = await coffre("readonly", function (s) { return s.get("prive"); }); } catch (e) {}
+    var d = document.createElement("div");
+    d.id = "gen"; d.className = "np";
+    d.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px;font-family:Arial,sans-serif";
+    var champ = "width:100%;box-sizing:border-box;padding:9px;margin:4px 0 10px;font-size:15px", bouton = "padding:10px 16px;border:0;border-radius:7px;margin:3px;font-weight:700";
+    d.innerHTML = '<div style="background:#fff;color:#111;border-radius:12px;padding:18px;max-width:380px;width:100%;max-height:90vh;overflow:auto"><b style="font-size:16px">🔑 Générer un code client</b>' +
+      (cle ? '<p style="font-size:13px;margin:10px 0 4px">Identifiant de l\'appareil du client</p><input id="gen-id" aria-label="Identifiant du client" maxlength="8" autocapitalize="characters" style="' + champ + '">' +
+        '<p style="font-size:13px;margin:0">Valable jusqu\'au</p><input id="gen-fin" aria-label="Valable jusqu\'au" type="date" value="2027-09-30" style="' + champ + '">' +
+        '<textarea id="gen-code" aria-label="Code créé" readonly style="' + champ + ';height:70px"></textarea>' +
+        '<button type="button" id="gen-ok" style="' + bouton + ';background:#1a3a2a;color:#fff">Créer le code</button><button type="button" id="gen-copie" style="' + bouton + '">Copier</button><button type="button" id="gen-oter" style="' + bouton + ';color:#b3261e">Retirer la clé</button>'
+        : '<p style="font-size:13px">Première utilisation sur cet appareil : saisissez votre <b>phrase secrète</b>.</p><input id="gen-phrase" type="password" aria-label="Phrase secrète" autocomplete="off" style="' + champ + '"><button type="button" id="gen-deverrouiller" style="' + bouton + ';background:#1a3a2a;color:#fff">Déverrouiller</button>') +
+      '<p id="gen-msg" role="status" style="font-size:13px;color:#b3261e;min-height:16px;margin:6px 0"></p><button type="button" id="gen-non" style="' + bouton + '">Fermer</button></div>';
+    document.body.appendChild(d);
+    var q = function (s) { return d.querySelector(s); }, dire = function (t) { q("#gen-msg").textContent = t; };
+    q("#gen-non").onclick = function () { d.remove(); };
+    if (!cle) {
+      q("#gen-deverrouiller").onclick = async function () {
+        var p = q("#gen-phrase").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+        dire("Vérification…");
+        try {
+          var oct = function (t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); };
+          var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(p), "PBKDF2", false, ["deriveKey"]);
+          var aes = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: oct(COFFRE.sel), iterations: 600000 }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+          var clair = await crypto.subtle.decrypt({ name: "AES-GCM", iv: oct(COFFRE.iv) }, aes, oct(COFFRE.data));
+          var k = await crypto.subtle.importKey("jwk", JSON.parse(new TextDecoder().decode(clair)), ALGO, false, ["sign"]);
+          await coffre("readwrite", function (s) { return s.put(k, "prive"); });
+          d.remove(); ouvrir();
+        } catch (err) { dire("Phrase secrète incorrecte."); }
+      };
+      return;
+    }
+    q("#gen-ok").onclick = async function () {
+      var id = q("#gen-id").value.trim().toUpperCase(), fin = q("#gen-fin").value.replace(/-/g, "");
+      q("#gen-code").value = "";
+      if (!/^[A-Z2-9]{8}$/.test(id) || fin.length !== 8) return dire("Vérifiez l'identifiant (8 caractères) et la date.");
+      var s = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, cle, new TextEncoder().encode(id + "|" + fin));
+      q("#gen-code").value = fin + "." + btoa(String.fromCharCode.apply(null, new Uint8Array(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      dire("");
+    };
+    q("#gen-copie").onclick = function () {
+      var z = q("#gen-code");
+      if (!z.value) return dire("Créez d'abord un code.");
+      z.select();
+      navigator.clipboard.writeText(z.value).then(function () { dire("Code copié."); }, function () { dire("Appuyez longuement sur le code pour le copier."); });
+    };
+    q("#gen-oter").onclick = async function () {
+      if (!window.confirm("Retirer la clé de cet appareil ?")) return;
+      await coffre("readwrite", function (s) { return s.delete("prive"); });
+      d.remove();
+    };
+  }
+  // Le bouton n'existe que pendant une session administrateur
+  setInterval(function () {
+    var b = document.getElementById("gen-bouton"), oui = admin();
+    if (!oui) { if (b) b.remove(); var f = document.getElementById("gen"); if (f) f.remove(); return; }
+    if (b || !document.body) return;
+    b = document.createElement("button");
+    b.type = "button"; b.id = "gen-bouton"; b.className = "np"; b.textContent = "🔑 Générer un code";
+    b.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:900;padding:7px 11px;border:0;border-radius:14px;background:#6a4a8a;color:#fff;font-size:12px";
+    b.onclick = ouvrir;
+    document.body.appendChild(b);
+  }, 800);
 })();
 </script>
 </body>
