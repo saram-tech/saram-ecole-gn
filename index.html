@@ -193,6 +193,46 @@ html .nav .nvi>select{font-size:12px!important;}
 .cnx .cnx-rep div{white-space:nowrap;}
 .cnx-rep div img{height:1.9em;width:auto;vertical-align:-0.08em;margin-left:.1em;}
 .cnx .cnx-ecole{flex-direction:column;align-items:center;text-align:center;}
+@media (pointer:coarse) and (orientation:portrait) and (max-width:600px){
+.cnx{min-height:100dvh;padding:8px 10px;gap:4px;grid-template-rows:none;align-content:start;}
+.cnx .cnx-rep div{font-size:5.4vw;}.cnx .cnx-rep p{font-size:4.2vw;margin:0;}
+.cnx .cnx-legende{margin-top:20px;}
+.cnx .cnx-carte-g{width:100%;height:clamp(110px,calc(100dvh - 482px),300px);object-fit:contain;}
+.cnx .cnx-ecole{gap:0;margin:0 0 2px;padding:0;}.cnx .cnx-ecole img{width:40px;}
+.cnx .cnx-ecole b{font-size:17px;}.cnx .cnx-ecole span{font-size:13px;margin:0;}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:600px){
+.cnx{grid-template-columns:minmax(0,1fr) minmax(0,300px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:10px;row-gap:2px;padding:6px;height:100dvh;min-height:0;overflow:hidden;align-items:center;}
+.cnx .cnx-rep{grid-area:1/1;}.cnx .cnx-rep div{font-size:2vw;white-space:nowrap;}.cnx .cnx-rep p{font-size:1.7vw;margin:0;}
+.cnx .cnx-carte-g{grid-area:2/1;width:100%;height:100%;min-height:0;object-fit:contain;}
+.cnx .cnx-col{grid-area:1/2/3/3;align-self:center;}
+.cnx .cnx-legende{min-width:0;grid-area:1/3;font-size:9px;line-height:1.3;gap:2px 6px;}.cnx .cnx-legende b,.cnx .cnx-regions{font-size:9px;line-height:1.3;}.cnx .cnx-legende small{font-size:8px;}
+.cnx .cnx-photo{grid-area:2/3;height:100%;min-height:0;}
+.cnx .cnx-ecole{gap:0;margin:0;padding:0 0 2px;}.cnx .cnx-ecole img{width:30px;}
+.cnx .cnx-ecole b{font-size:13px;}.cnx .cnx-ecole span{font-size:11px;margin:0;}
+}
+@media (pointer:coarse) and (orientation:portrait) and (max-width:600px), (pointer:coarse) and (orientation:landscape) and (max-height:600px){
+.cnx .cnx-carte{padding:4px 10px 6px;}
+.cnx .cnx-carte h1{font-size:min(28px,7.6vw,9vh);line-height:1.15;}
+.cnx .cnx-sous{font-size:11px;margin:0 0 2px;line-height:1.2;}.cnx .cnx-sous small{font-size:10px;}
+.cnx .cnx-carte form{display:grid;grid-template-columns:1fr 1fr;column-gap:8px;}
+.cnx .cnx-carte form>*{grid-column:1/-1;}
+.cnx .cnx-carte form>.cnx-non{grid-column:auto;font-size:12px;padding:0 2px;height:36px;margin-top:6px;}
+.cnx .cnx-ch{font-size:13px;margin-bottom:3px;}.cnx .cnx-msg{font-size:12px;margin-bottom:3px;}
+.cnx .cnx-carte select,.cnx .cnx-carte input{height:36px;font-size:16px;}.cnx .cnx-oeil{height:34px;}
+.cnx .cnx-lien{font-size:13px;margin:-2px 0 2px auto;padding:2px 0;}
+.cnx .cnx-ok{height:38px;font-size:16px;}
+}
+@media (pointer:coarse) and (orientation:portrait) and (max-width:600px){
+.cnx{height:100vh;height:100dvh;min-height:0;grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;overflow:auto;padding-bottom:8px;}
+.cnx .cnx-carte-g{min-height:0;}
+.cnx{grid-template-rows:none;align-content:start;}
+.cnx .cnx-legende{margin-top:16px;}
+.cnx .cnx-photo{height:260px;min-height:260px;}
+}
+@media (pointer:coarse) and (orientation:portrait) and (max-width:600px){
+.nav [aria-label="Imprimer / Exporter"],.nav details.grp:last-of-type>summary.ab{min-width:36px!important;justify-content:center;text-align:center;}
+}
 </style>
 </head>
 <body>
@@ -636,7 +676,7 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.21";
+var APP_VERSION = "2.61.26";
 var APP_BUILD = "29/12/2026";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -1397,6 +1437,13 @@ function RevoirDlg(_ref11) {
       marginBottom: 8,
       fontSize: 12
     };
+/*gn-sel*/var _s=useState([]),sel=_s[0],setSel=_s[1];
+  var ids=revoir.conflits.concat(revoir.copies).map(function(x){return x.id;});
+  var choisis=ids.filter(function(i){return sel.indexOf(i)>=0;});
+  var coche=function(id){return React.createElement("label",{style:{display:"flex",alignItems:"center",gap:6,marginBottom:4,fontWeight:700}},React.createElement("input",{type:"checkbox",checked:sel.indexOf(id)>=0,onChange:function(){setSel(sel.indexOf(id)>=0?sel.filter(function(x){return x!==id;}):sel.concat(id));}}),"Sélectionner");};
+  var oter=function(l){l.forEach(function(i){onIgnorer(i);});setSel([]);};
+  var supLot=function(){if(revoir.copies.some(function(k){return choisis.indexOf(k.id)>=0;}))setSupC({lot:choisis});else if(window.confirm("Supprimer "+choisis.length+" élément(s) ? Les valeurs en ligne sont conservées."))oter(choisis);};
+  var barre=ids.length?React.createElement("div",{style:{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center",marginBottom:8,fontSize:12}},React.createElement("label",{style:{display:"flex",alignItems:"center",gap:6,fontWeight:700}},React.createElement("input",{type:"checkbox",checked:choisis.length===ids.length,onChange:function(){setSel(choisis.length===ids.length?[]:ids);}}),"Tout sélectionner"),React.createElement("button",{style:Object.assign({},b,{background:"#a4161a",color:"#fff",opacity:choisis.length?1:.45}),disabled:!choisis.length,onClick:supLot},"Supprimer la sélection ("+choisis.length+")")):null;
   var txt = function txt(v) {
     return v === "" || v == null ? "(vide)" : _typeof(v) === "object" ? JSON.stringify(v) : String(v);
   };
@@ -1414,11 +1461,11 @@ function RevoirDlg(_ref11) {
       marginBottom: 8,
       color: "#1a3a2a"
     }
-  }, "À vérifier"), revoir.conflits.map(function (c) {
+  }, "À vérifier"), barre, revoir.conflits.map(function (c) {
     return /*#__PURE__*/React.createElement("div", {
       key: c.id,
       style: carte
-    }, /*#__PURE__*/React.createElement("b", null, c.titre), /*#__PURE__*/React.createElement("div", null, "En ligne (gardé) : ", /*#__PURE__*/React.createElement("b", null, txt(c.ligne))), /*#__PURE__*/React.createElement("div", null, "Cet appareil : ", /*#__PURE__*/React.createElement("b", null, txt(c.ici))), /*#__PURE__*/React.createElement("div", {
+    }, coche(c.id), /*#__PURE__*/React.createElement("b", null, c.titre), /*#__PURE__*/React.createElement("div", null, "En ligne (gardé) : ", /*#__PURE__*/React.createElement("b", null, txt(c.ligne))), /*#__PURE__*/React.createElement("div", null, "Cet appareil : ", /*#__PURE__*/React.createElement("b", null, txt(c.ici))), /*#__PURE__*/React.createElement("div", {
       style: {
         display: "flex",
         gap: 6,
@@ -1437,12 +1484,12 @@ function RevoirDlg(_ref11) {
       onClick: function onClick() {
         return onIgnorer(c.id);
       }
-    }, "Garder ", court(c.ligne, "la valeur en ligne"))));
+    }, "Garder ", court(c.ligne, "la valeur en ligne")), React.createElement("button",{style:Object.assign({},b,{background:"#a4161a",color:"#fff"}),onClick:function(){if(window.confirm("Supprimer cet élément ? La valeur en ligne est conservée."))oter([c.id]);}},"Supprimer")));
   }), revoir.copies.map(function (k) {
     return /*#__PURE__*/React.createElement("div", {
       key: k.id,
       style: carte
-    }, /*#__PURE__*/React.createElement("b", null, "Copie mise de côté le ", k.date), /*#__PURE__*/React.createElement("div", null, "Origine : ", k.motif), /*#__PURE__*/React.createElement("div", {
+    }, coche(k.id), /*#__PURE__*/React.createElement("b", null, "Copie mise de côté le ", k.date), /*#__PURE__*/React.createElement("div", null, "Origine : ", k.motif), /*#__PURE__*/React.createElement("div", {
       style: {
         display: "flex",
         gap: 6,
@@ -1473,12 +1520,12 @@ function RevoirDlg(_ref11) {
       }
     }, "Supprimer")));
   }), supC && /*#__PURE__*/React.createElement(SupProtege, {
-    titre: "Supprimer définitivement cette copie ?",
-    cible: "Copie mise de côté le ".concat(supC.date),
-    detail: "Origine : ".concat(supC.motif, ". Cette copie ne pourra pas être récupérée."),
+    titre: supC.lot ? "Supprimer définitivement la sélection ?" : "Supprimer définitivement cette copie ?",
+    cible: supC.lot ? supC.lot.length+" élément(s) sélectionné(s)" : "Copie mise de côté le ".concat(supC.date),
+    detail: supC.lot ? "Les copies sélectionnées ne pourront pas être récupérées." : "Origine : ".concat(supC.motif, ". Cette copie ne pourra pas être récupérée."),
     mdp: mdp,
     onOk: function onOk() {
-      onIgnorer(supC.id);
+      oter(supC.lot || [supC.id]);
       setSupC(null);
     },
     onCancel: function onCancel() {
@@ -13548,5 +13595,8 @@ oPW("<div class='unepage'>"+bHdr(E)+bTit(o==="reg"?"RÈGLEMENT INTÉRIEUR DE LA 
   }, 800);
 })();
 </script>
+<script>/* Téléphone : l'écran de connexion s'adapte à la hauteur */
+(function(){var w=0;function f(){var c=document.querySelector(".cnx-col");if(!c||!matchMedia("(pointer:coarse)").matches)return;var p=innerWidth<innerHeight,k=innerWidth+"x"+(p?"p":"l");if(c.dataset.k===k&&document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName))return;c.dataset.k=k;c.style.zoom="";var d=p?innerHeight-175:innerHeight-26,h=c.offsetHeight;if(h>d)c.style.zoom=Math.max(.7,d/h);var m=document.querySelector(".cnx-carte-g"),x=c.closest(".cnx");m.style.height="";if(p&&innerWidth<=600){var t=c.getBoundingClientRect().bottom-x.getBoundingClientRect().top+x.scrollTop;m.style.height=Math.max(86,m.offsetHeight+x.clientHeight-t-3)+"px";}}
+addEventListener("resize",f);addEventListener("load",f);document.fonts&&document.fonts.ready.then(f);new MutationObserver(function(){requestAnimationFrame(f)}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
 </body>
 </html>
