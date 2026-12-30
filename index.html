@@ -236,6 +236,25 @@ html .nav .nvi>select{font-size:12px!important;}
 .cnx .cnx-carte select,.cnx .cnx-carte input{background-color:#fff;}
 .cnx .cnx-photo img{height:calc(100% - 20px);}
 .cnx .cnx-mail{position:absolute;left:0;right:0;bottom:0;text-align:center;font-style:italic;font-weight:700;font-size:13px;line-height:18px;color:#1d4ed8;text-decoration:none;}
+.gn-lig{min-height:0;}
+.gn-lig button{height:22px!important;min-height:0!important;line-height:1;}
+.gn-lig label{min-height:0!important;margin:0!important;padding:0!important;line-height:1.2;}
+.gn-lig input{margin:0;}
+div:has(>.gn-lig){gap:1px!important;}
+@media (min-width:600px) and (max-height:640px){
+.mo:has(.gn-lig){width:96vw!important;max-width:860px!important;max-height:98vh!important;max-height:98dvh!important;padding-top:6px!important;}
+div:has(>.gn-lig){display:grid!important;grid-template-columns:1fr 1fr;column-gap:20px;margin-top:2px!important;}
+.mo:has(.gn-lig) div{margin-bottom:3px!important;}
+.mo:has(.gn-lig) select,.mo:has(.gn-lig) input[type=number]{min-height:0!important;height:28px;padding-top:2px!important;padding-bottom:2px!important;}
+.mo:has(.gn-lig) .pied{margin-bottom:0!important;padding-top:4px!important;padding-bottom:4px!important;}
+.mo:has(.gn-lig) .pied .ab{min-height:0!important;padding-top:5px!important;padding-bottom:5px!important;}
+}
+@media (max-width:599px) and (max-height:620px){
+.gn-lig label{font-size:11.5px!important;line-height:1.1;}
+.gn-lig button{height:19px!important;font-size:12px!important;}
+.mo:has(.gn-lig) div{margin-bottom:4px!important;}
+.mo:has(.gn-lig) .pied .ab{min-height:0!important;padding-top:5px!important;padding-bottom:5px!important;font-size:11px!important;}
+}
 </style>
 </head>
 <body>
@@ -676,7 +695,7 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.34";
+var APP_VERSION = "2.61.38";
 var APP_BUILD = "30/12/2026";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -8372,7 +8391,7 @@ function PDlg(_ref106) {
     }, c);
   }), /*#__PURE__*/React.createElement("option", {
     value: "*"
-  }, "Toutes les classes (téléchargement)"))), /*#__PURE__*/React.createElement("div", {
+  }, "Toutes les classes (téléchargement)")), React.createElement("button",{type:"button",className:"ab",onClick:onClose,style:{flex:"0 0 auto",marginLeft:"auto",height:30,minHeight:0,padding:"0 12px",background:"#eee",color:"#111",border:"1px solid #bbb"}},"Annuler")), /*#__PURE__*/React.createElement("div", {
     style: {
       marginBottom: 12
     }
@@ -8431,7 +8450,7 @@ function PDlg(_ref106) {
     id: "d_prog",
     l: "📈 Avancement du programme"
   }].map(function (o) {
-    return React.createElement("div",{key:o.id,style:{display:"flex",flexDirection:"row-reverse",alignItems:"center",justifyContent:"space-between",gap:8}},React.createElement("button",{type:"button",title:"Aperçu","aria-label":"Aperçu : "+o.l,onClick:function(){setApId(o.id);setType(o.id);},style:{flex:"0 0 auto",width:34,height:28,padding:0,border:"1px solid #2d6a4f",borderRadius:6,background:"#eef6f1",cursor:"pointer",fontSize:15}},"👁"), /*#__PURE__*/React.createElement("label", {
+    return React.createElement("div",{key:o.id,className:"gn-lig",style:{display:"flex",flexDirection:"row-reverse",alignItems:"center",justifyContent:"space-between",gap:8}},React.createElement("button",{type:"button",title:"Aperçu","aria-label":"Aperçu : "+o.l,onClick:function(){setApId(o.id);setType(o.id);},style:{flex:"0 0 auto",width:34,height:28,padding:0,border:"1px solid #2d6a4f",borderRadius:6,background:"#eef6f1",cursor:"pointer",fontSize:15}},"👁"), /*#__PURE__*/React.createElement("label", {
       key: o.id,
       style: {
         display: "flex",
@@ -8448,7 +8467,7 @@ function PDlg(_ref106) {
       onChange: function onChange() {
         return setType(o.id);
       }
-    }), o.l));
+    }), o.l, React.createElement("span",{"aria-hidden":true,style:{flex:1,minWidth:12,borderBottom:"2px dotted #999",alignSelf:"center"}})));
   }))), isAdmin && type.startsWith("d_") && /*#__PURE__*/React.createElement("button", {
     className: "ab",
     disabled: cible === "*",
@@ -8619,13 +8638,6 @@ function PDlg(_ref106) {
   }, "Une ligne par élève saisi (", rI.length, "), une seule ligne s'il n'y en a aucun."), /*#__PURE__*/React.createElement("div", {
     className: "pied"
   }, /*#__PURE__*/React.createElement("button", {
-    className: "ab",
-    onClick: onClose,
-    style: {
-      background: "#eee",
-      color: "#111"
-    }
-  }, "Annuler"), /*#__PURE__*/React.createElement("button", {
     className: "ab",
     disabled: cible === "*" && !synth,
     title: cible === "*" && !synth ? "Choisissez une classe pour imprimer" : undefined,
@@ -12886,11 +12898,11 @@ function App() {
         id: "resultats",
         l: "📄 Résultats"
       }, {
-        id: "annuelle",
-        l: "🏆 Fin d'An."
-      }, {
         id: "matieres",
         l: "📊 Par matière"
+      }, {
+        id: "annuelle",
+        l: "🏆 Fin d'An."
       }].concat(_toConsumableArray(isA ? [{
         id: "liste",
         l: "📝 Inscription"
@@ -12939,19 +12951,19 @@ function App() {
       flexWrap: "wrap",
       marginLeft: "auto"
     }
-  }, isA && /*#__PURE__*/React.createElement("button", {
+  }, isA && revoir.conflits.length + revoir.copies.length > 0 && /*#__PURE__*/React.createElement("button", {
     className: "ab",
-    "data-nom": "Corbeille",
-    "aria-label": "Corbeille (".concat((appState.corbeille || []).length, ")"),
-    title: "Corbeille",
+    "aria-label": "À vérifier",
+    "data-nom": "À vérifier",
     onClick: function onClick() {
-      return setShowCorb(true);
+      return setShowRv(true);
     },
     style: {
-      background: "#6a4a2a",
-      color: "#fff"
+      background: "#f5c842",
+      color: "#1a1208",
+      borderRadius: 50
     }
-  }, "🗑️", (appState.corbeille || []).length ? " ".concat(appState.corbeille.length) : ""), /*#__PURE__*/React.createElement("button", {
+  }, "⚠️ ", revoir.conflits.length + revoir.copies.length), /*#__PURE__*/React.createElement("button", {
     className: "ab",
     onClick: function onClick() {
       return setShowPD(true);
@@ -12964,19 +12976,19 @@ function App() {
     }
   }, "🖨️", /*#__PURE__*/React.createElement("span", {
     className: "masque"
-  }, " Imprimer / Exporter")), isA && revoir.conflits.length + revoir.copies.length > 0 && /*#__PURE__*/React.createElement("button", {
+  }, " Imprimer / Exporter")), isA && /*#__PURE__*/React.createElement("button", {
     className: "ab",
-    "aria-label": "À vérifier",
-    "data-nom": "À vérifier",
+    "data-nom": "Corbeille",
+    "aria-label": "Corbeille (".concat((appState.corbeille || []).length, ")"),
+    title: "Corbeille",
     onClick: function onClick() {
-      return setShowRv(true);
+      return setShowCorb(true);
     },
     style: {
-      background: "#f5c842",
-      color: "#1a1208",
-      borderRadius: 50
+      background: "#6a4a2a",
+      color: "#fff"
     }
-  }, "⚠️ ", revoir.conflits.length + revoir.copies.length), /*#__PURE__*/React.createElement(Groupe, {
+  }, "🗑️", (appState.corbeille || []).length ? " ".concat(appState.corbeille.length) : ""), /*#__PURE__*/React.createElement(Groupe, {
     titre: /*#__PURE__*/React.createElement(React.Fragment, null, "☰", /*#__PURE__*/React.createElement("span", {
       className: "masque"
     }, " Menu")),
@@ -13007,18 +13019,14 @@ function App() {
       background: "#3a5a8a",
       color: "#fff"
     }
-  }, "🏫 Classes"), isA && /*#__PURE__*/React.createElement("button", {
+  }, "🏫 Classes"), React.createElement("button", { type: "button", className: "ab", onClick: function () { document.getElementById("guide-gn").showModal(); } }, "GUIDE"), /*#__PURE__*/React.createElement("button", {
     className: "ab",
-    "aria-label": "Réinitialiser la classe",
-    "data-nom": "Réinitialiser la classe",
-    onClick: function onClick() {
-      return setShowRC(true);
-    },
+    onClick: applyUpdate,
     style: {
-      background: "#9a2a1a",
+      background: "#2d6a4f",
       color: "#fff"
     }
-  }, "🔄 Réinitialiser la classe"), /*#__PURE__*/React.createElement("button", {
+  }, "⟳ Actualiser l'application"), /*#__PURE__*/React.createElement("button", {
     className: "ab",
     "aria-label": "Changer le mot de passe",
     "data-nom": "Changer le mot de passe",
@@ -13029,14 +13037,18 @@ function App() {
       background: "#5a4a7a",
       color: "#fff"
     }
-  }, "🔑 Mot de passe"), /*#__PURE__*/React.createElement("button", {
+  }, "🔑 Mot de passe"), /*#__PURE__*/React.createElement("button", { type: "button", className: "ab", onClick: function () { document.getElementById("dec-gn").showModal(); } }, "DÉCOUVRIR LA GUINÉE"), isA && /*#__PURE__*/React.createElement("button", {
     className: "ab",
-    onClick: applyUpdate,
+    "aria-label": "Réinitialiser la classe",
+    "data-nom": "Réinitialiser la classe",
+    onClick: function onClick() {
+      return setShowRC(true);
+    },
     style: {
-      background: "#2d6a4f",
+      background: "#9a2a1a",
       color: "#fff"
     }
-  }, "⟳ Actualiser l'application"), /*#__PURE__*/React.createElement("button", {
+  }, "🔄 Réinitialiser la classe"), React.createElement("button", {
     className: "ab",
     "aria-label": "Se déconnecter",
     "data-nom": "Se déconnecter",
@@ -13047,7 +13059,7 @@ function App() {
       background: "#555",
       color: "#fff"
     }
-  }, "🚪 Déconnexion"), React.createElement("button", { type: "button", className: "ab", onClick: function () { document.getElementById("guide-gn").showModal(); } }, "GUIDE"), React.createElement("button", { type: "button", className: "ab", onClick: function () { document.getElementById("dec-gn").showModal(); } }, "DÉCOUVRIR LA GUINÉE"))))), isA && showCfg && /*#__PURE__*/React.createElement("div", {
+  }, "🚪 Déconnexion"))))), isA && showCfg && /*#__PURE__*/React.createElement("div", {
     style: {
       background: "#fff8ee",
       borderBottom: "2px solid #d4b86a",
