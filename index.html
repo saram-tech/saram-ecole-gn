@@ -234,6 +234,8 @@ html .nav .nvi>select{font-size:12px!important;}
 .nav [aria-label="Imprimer / Exporter"],.nav details.grp:last-of-type>summary.ab{min-width:36px!important;justify-content:center;text-align:center;}
 }
 .cnx .cnx-carte select,.cnx .cnx-carte input{background-color:#fff;}
+.cnx .cnx-photo img{height:calc(100% - 20px);}
+.cnx .cnx-mail{position:absolute;left:0;right:0;bottom:0;text-align:center;font-style:italic;font-weight:700;font-size:13px;line-height:18px;color:#1d4ed8;text-decoration:none;}
 </style>
 </head>
 <body>
@@ -674,8 +676,8 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.28";
-var APP_BUILD = "29/12/2026";
+var APP_VERSION = "2.61.34";
+var APP_BUILD = "30/12/2026";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
   var x = String(a).split(".").map(Number),
@@ -8141,6 +8143,16 @@ function PDlg(_ref106) {
     _useState72 = _slicedToArray(_useState71, 2),
     type = _useState72[0],
     setType = _useState72[1];
+  /*gn-apercu*/var _ga=useState(null),apId=_ga[0],setApId=_ga[1];
+  var _gp=useState(null),apPg=_gp[0],setApPg=_gp[1];
+  useEffect(function(){if(apId&&type===apId){setApId(null);try{go("apercu");}catch(e){alert("Aperçu impossible : "+e.message);}}},[apId,type]);
+  var fenetreAp=function(){if(!apPg)return null;var h=React.createElement;
+    return ReactDOM.createPortal(h("div",{className:"gn-ap np",role:"dialog","aria-label":"Aperçu de la fiche",onClick:function(e){e.stopPropagation();},style:{position:"fixed",inset:0,zIndex:100000,background:"#555",overflow:"auto",padding:"0 0 16px"}},
+      h("div",{style:{position:"sticky",top:0,left:0,zIndex:1,background:"#1a3a2a",color:"#fff",display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 12px",gap:8,fontWeight:700,fontSize:13}},h("span",null,"👁 "+apPg.titre),h("button",{type:"button",className:"ab",style:{background:"#f5c842",color:"#1a1208"},onClick:function(){setApPg(null);}},"Fermer l’aperçu")),
+      apPg.pages.length?apPg.pages.map(function(p,k){var w=p.land?1123:794,m=p.land?794:1123,z=Math.min(1,(window.innerWidth-16)/w);
+        return h("div",{key:k,style:{width:w*z,minHeight:m*z,margin:"10px auto 0",background:"#fff",overflow:"hidden"}},h("iframe",{title:"Page "+(k+1),sandbox:"allow-same-origin allow-scripts",srcDoc:pageImp(p.html,p.land).replace(/window\.print\(\)/g,"0"),style:{width:w,height:m,border:0,background:"#fff",transform:"scale("+z+")",transformOrigin:"0 0",display:"block"},onLoad:function(e){var f=e.target;setTimeout(function(){try{var H=Math.max(m,f.contentDocument.body.scrollHeight);f.style.height=H+"px";f.parentNode.style.height=H*z+"px";}catch(x){}},500);}}));})
+      :h("p",{style:{color:"#fff",textAlign:"center"}},"Aucun contenu à afficher pour cette fiche.")),document.body);};
+
   var _useState73 = useState(PRN),
     _useState74 = _slicedToArray(_useState73, 2),
     pol = _useState74[0],
@@ -8193,6 +8205,7 @@ function PDlg(_ref106) {
     var noms = synth ? [header.classe] : cible === "*" ? trierCl(Object.keys(classes)) : [cible];
     var tout = [];
     try {
+      if (f === "apercu") noms = noms.slice(0, 1);
       noms.forEach(function (cl) {
         NOM_FICHE = nommer(cl);
         if (cl === header.classe) un(header, sigs, eleves, mat, rI, rAI);else {
@@ -8210,7 +8223,7 @@ function PDlg(_ref106) {
       if (f) {
         var pages = SORTIE,
           nom = nommer(cible === "*" ? "Toutes les classes" : cible);
-        if (f === "pdf") {
+        if (f === "apercu") {var lib=type;setApPg({pages:pages,titre:nom});} else if (f === "pdf") {
           setOccupe(true);
           versPDF(pages).then(function (b) {
             return sauver(b, nom + ".pdf");
@@ -8418,12 +8431,13 @@ function PDlg(_ref106) {
     id: "d_prog",
     l: "📈 Avancement du programme"
   }].map(function (o) {
-    return /*#__PURE__*/React.createElement("label", {
+    return React.createElement("div",{key:o.id,style:{display:"flex",flexDirection:"row-reverse",alignItems:"center",justifyContent:"space-between",gap:8}},React.createElement("button",{type:"button",title:"Aperçu","aria-label":"Aperçu : "+o.l,onClick:function(){setApId(o.id);setType(o.id);},style:{flex:"0 0 auto",width:34,height:28,padding:0,border:"1px solid #2d6a4f",borderRadius:6,background:"#eef6f1",cursor:"pointer",fontSize:15}},"👁"), /*#__PURE__*/React.createElement("label", {
       key: o.id,
       style: {
         display: "flex",
         alignItems: "center",
         gap: 8,
+        flex: 1,
         cursor: "pointer",
         fontSize: 13
       }
@@ -8434,7 +8448,7 @@ function PDlg(_ref106) {
       onChange: function onChange() {
         return setType(o.id);
       }
-    }), o.l);
+    }), o.l));
   }))), isAdmin && type.startsWith("d_") && /*#__PURE__*/React.createElement("button", {
     className: "ab",
     disabled: cible === "*",
@@ -8655,7 +8669,7 @@ function PDlg(_ref106) {
       background: "#6a4a8a",
       color: "#fff"
     }
-  }, "📦 Exporter tout / Importer"))));
+  }, "📦 Exporter tout / Importer")), fenetreAp()));
 }
 
 // ═══ MATIÈRES ═══
@@ -9816,7 +9830,7 @@ function Login(_ref118) {
       h("div", null, h("b", null, "9 régions et Conakry"),
         h("div", null, "Conakry (zone spéciale)"),
         h("ol", { className: "cnx-regions" }, ["Boké", "Kindia", "Mamou", "Labé", "Faranah", "Kankan", "Siguiri", "N’Zérékoré", "Beyla"].map(function (n) { return h("li", { key: n }, n); })))),
-    h("div", { className: "cnx-photo" }, h("img", { src: CNX_PHOTO, alt: "Élèves rassemblés autour du drapeau guinéen" })));
+    h("div", { className: "cnx-photo" }, h("img", { src: CNX_PHOTO, alt: "Élèves rassemblés autour du drapeau guinéen" }), h("a", { className: "cnx-mail", href: "mailto:bahousmane611@gmail.com" }, "bahousmane611@gmail.com")));
 }
 
 // ═══ ONGLET SAISIE ═══
