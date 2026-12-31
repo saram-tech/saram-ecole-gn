@@ -197,7 +197,7 @@ div:has(>.gn-lig){display:grid!important;grid-template-columns:1fr 1fr;column-ga
 .cnx-err{color:#a4161a;font-weight:700;}
 .cnx-bon{color:#14583c;font-weight:700;}
 .cnx-legende{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;width:100%;max-width:440px;font-size:12.5px;line-height:1.45;align-content:start;}
-.cnx-legende b{display:block;font-size:13px;color:#a4161a;font-weight:900;}
+.cnx-legende b{display:block;text-decoration:underline;text-decoration-color:#000;font-size:13px;color:#a4161a;font-weight:900;}
 .cnx-legende small{font-size:11px;}
 .cnx-legende i{display:inline-block;width:20px;margin-right:6px;vertical-align:middle;font-style:normal;text-align:center;}
 .cnx-route{height:5px;border-top:1.5px solid #111;border-bottom:1.5px solid #111;}
@@ -206,11 +206,12 @@ div:has(>.gn-lig){display:grid!important;grid-template-columns:1fr 1fr;column-ga
 .cnx-point{color:#fff;border-radius:50%;width:16px!important;margin-left:2px;margin-right:8px!important;font-size:10px;font-weight:700;line-height:16px;}
 .cnx-regions{columns:2;column-gap:10px;margin:0;padding-left:18px;}
 .cnx-pref{width:100%;max-width:560px;font-size:11.5px;line-height:1.3;}
-.cnx-pref>b{display:block;font-size:13px;color:#a4161a;font-weight:900;}
+.cnx-pref>b{display:block;text-decoration:underline;text-decoration-color:#000;font-size:13px;color:#a4161a;font-weight:900;}
 .cnx-pref strong{color:#0b5a43;font-weight:900;}
 .cnx-photo{position:relative;width:100%;max-width:560px;height:240px;}
 .cnx-photo img{position:absolute;inset:0;width:100%;height:calc(100% - 20px);object-fit:contain;object-position:bottom;}
 .cnx-mail{position:absolute;left:0;right:0;bottom:0;text-align:center;font-style:italic;font-weight:700;font-size:13px;line-height:18px;color:#1d4ed8;text-decoration:none;}
+.cnx[data-m="p"] .cnx-photo{height:200px;margin-bottom:40px;}
 .cnx[data-m="l"]{grid-template-columns:minmax(0,1fr) 360px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;overflow:hidden;}
 .cnx[data-m="l"] .cnx-rep{grid-area:1/1;}
 .cnx[data-m="l"] .cnx-carte-g{grid-area:2/1;}
@@ -673,7 +674,7 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.54";
+var APP_VERSION = "2.61.55";
 var APP_BUILD = "31/12/2026";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -1634,7 +1635,7 @@ function gObs(m) {
     _ref14 = _slicedToArray(_ref13, 2),
     _long = _ref14[0],
     court = _ref14[1];
-  return OBS_ABR ? court : _long;
+  return OBS_ABR ? court : _long.replace(/ /g, "\u00a0"); // mention toujours sur une seule ligne
 }
 function toDay() {
   var d = new Date();
@@ -4510,7 +4511,7 @@ function pCahier(_ref43) {
         var _ref45 = _slicedToArray(_ref44, 2),
           m = _ref45[1];
         return "<td>".concat(!e ? "" : t ? virg(esc((_e$notes$t = e.notes[t]) === null || _e$notes$t === void 0 ? void 0 : _e$notes$t[m])) : annMat(e, m), "</td>");
-      }).join(""), "<td>").concat(t && r ? V(r.c[t].total) : "", "</td>").concat(k === 0 ? "<td rowspan=\"4\"><b>".concat(r ? V(r.c.moyAnn) : "", "</b></td>") : "", "<td>").concat(q ? q.rang : "", "</td><td>").concat(q && q.c[t].moy !== null ? gObs(q.c[t].moy) : "", "</td>", "</tr>");
+      }).join(""), "<td>").concat(t && r ? V(r.c[t].total) : "", "</td>").concat(k === 0 ? "<td rowspan=\"4\"><b>".concat(r ? V(r.c.moyAnn) : "", "</b></td>") : "", "<td>").concat(q ? q.rang : "", "</td><td style=\"padding-left:5px;padding-right:5px;white-space:nowrap\">").concat(q && q.c[t].moy !== null ? gObs(q.c[t].moy) : "", "</td>", "</tr>");
     }).join("") + "</tbody>";
   };
   var v = thM;
