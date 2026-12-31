@@ -157,10 +157,12 @@ div:has(>.gn-lig){display:grid!important;grid-template-columns:1fr 1fr;column-ga
 .grp.barre>.grpc button{font-size:1em!important;min-height:2.8em!important;height:auto!important;padding:.6em 1em!important;width:100%!important;text-align:left;white-space:normal;flex-shrink:0;}
 
 
-/* ===== PAGE DE CONNEXION : une seule mise en page (v2.61.50) =====
+/* ===== PAGE DE CONNEXION : une seule mise en page (v2.61.52) =====
    La page est dessinée à taille fixe puis mise à l'échelle de l'écran (script en fin de fichier).
    data-m : "l" = paysage, "c" = paysage bas (téléphone), "p" = portrait. */
 .cnx{position:fixed;left:0;top:0;width:100%;height:100%;transform-origin:0 0;overflow:hidden auto;display:grid;gap:8px 14px;padding:10px 14px;background:#f4ead0;color:#08130f;justify-items:center;align-content:start;grid-template-columns:minmax(0,1fr);}
+/* Cadre à double ligne (noir et or), dessiné à l’intérieur : rien ne bouge */
+.cnx{box-shadow:inset 0 0 0 5px #0a0a0a,inset 0 0 0 8px #f4ead0,inset 0 0 0 11px #b08020;}
 .cnx>*{min-width:0;}
 .cnx-rep{text-align:center;font-family:"Titre GN",Georgia,serif;}
 .cnx-rep div{font-weight:800;font-size:25px;line-height:1.2;color:#0b3a30;white-space:nowrap;}
@@ -671,7 +673,7 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.50";
+var APP_VERSION = "2.61.52";
 var APP_BUILD = "31/12/2026";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -13610,6 +13612,7 @@ oPW("<div class='unepage'>"+bHdr(E)+bTit(o==="reg"?"RÈGLEMENT INTÉRIEUR DE LA 
 (function(){var prev="",attente=0;
 function f(){attente=0;var c=document.querySelector("main.cnx");if(!c){prev="";return;}
 var W=document.documentElement.clientWidth,H=window.innerHeight;if(!W||!H)return;
+if(W>H&&H<=600&&matchMedia("(pointer:coarse)").matches){c.dataset.m="t";prev="";return;} /* téléphone en paysage : réglé par le script suivant */
 var a=document.activeElement,saisie=a&&c.contains(a)&&/^(INPUT|SELECT)$/.test(a.tagName);
 var m,s;
 if(saisie&&c.dataset.w==W){m=c.dataset.m;s=+c.dataset.s;} /* clavier ouvert : on garde l'échelle */
@@ -13628,5 +13631,35 @@ addEventListener("resize",plus);addEventListener("orientationchange",plus);addEv
 if(window.visualViewport)visualViewport.addEventListener("resize",plus);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(plus);
 new MutationObserver(plus).observe(document.documentElement,{childList:true,subtree:true});plus();})();</script>
+<script>
+/* Téléphone en paysage : toute la page de connexion tient sur un seul écran */
+(function(){
+var css=".cnx.tel{display:grid!important;grid-template-columns:minmax(0,1.15fr) 360px minmax(0,1fr)!important;grid-template-rows:auto auto 1fr!important;gap:8px 14px!important;padding:14px!important;align-content:start!important;overflow:hidden auto!important}"
++".cnx.tel>*{position:static!important;margin:0!important;min-width:0;order:0!important;zoom:1!important}"
++".cnx.tel>.cnx-rep{grid-area:1/1!important;display:block!important;justify-self:center}"
++".cnx.tel>.cnx-carte-g{grid-area:2/1!important;display:block!important;width:100%!important;height:270px!important;min-height:0!important;max-width:none!important;object-fit:contain;justify-self:center}"
++".cnx.tel>.cnx-pref{grid-area:3/1!important;display:block!important;width:100%!important;max-width:none!important;padding:0!important}"
++".cnx.tel>.cnx-col{grid-area:1/2/4/3!important;width:100%!important;align-self:start}"
++".cnx.tel>.cnx-legende{grid-area:1/3!important;display:flex!important;width:100%!important;max-width:none!important}"
++".cnx.tel>.cnx-photo{grid-area:2/3/4/4!important;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:center;width:100%!important;height:auto!important;min-height:0!important;align-self:end}"
++".cnx.tel>.cnx-photo img{position:static!important;width:100%!important;height:270px!important;object-fit:contain}"
++".cnx.tel>.cnx-photo .cnx-mail{position:static!important}";
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+var cle="";
+function ajuster(){
+  var c=document.querySelector(".cnx");if(!c){cle="";return}
+  var a=document.activeElement;if(a&&a.tagName==="INPUT"&&c.classList.contains("tel"))return;
+  var w=innerWidth,h=innerHeight,tel=matchMedia("(pointer:coarse)").matches&&w>h&&h<=600;
+  if(!tel){if(c.classList.contains("tel")){c.classList.remove("tel");c.style.width=c.style.height=c.style.transform="";cle=""}return}
+  var k0=w+"x"+h+":"+c.textContent.length;
+  if(k0===cle&&c.classList.contains("tel"))return;cle=k0;
+  c.classList.add("tel");c.style.transform="";c.style.width="1220px";c.style.height="auto";
+  var k=1;
+  for(var i=0;i<3;i++){var haut=0;[].forEach.call(c.children,function(e){haut=Math.max(haut,e.offsetTop+e.offsetHeight)});k=Math.min(w/1220,h/(haut+14));c.style.width=(w/k)+"px"}
+  c.style.height=(h/k)+"px";c.style.transform="scale("+k+")";
+}
+addEventListener("resize",ajuster);addEventListener("load",ajuster);setInterval(ajuster,400);
+})();
+</script>
 </body>
 </html>
