@@ -674,7 +674,7 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.55";
+var APP_VERSION = "2.61.58";
 var APP_BUILD = "31/12/2026";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -13552,7 +13552,7 @@ oPW("<div class='unepage'>"+bHdr(E)+bTit(o==="reg"?"RÈGLEMENT INTÉRIEUR DE LA 
     d.innerHTML = '<div style="background:#fff;color:#111;border-radius:12px;padding:18px;max-width:380px;width:100%;max-height:90vh;overflow:auto"><b style="font-size:16px">🔑 Générer un code client</b>' +
       (cle ? '<p style="font-size:13px;margin:10px 0 4px">Identifiant de l\'appareil du client</p><input id="gen-id" aria-label="Identifiant du client" maxlength="8" autocapitalize="characters" style="' + champ + '">' +
         '<p style="font-size:13px;margin:0">Valable jusqu\'au</p><input id="gen-fin" aria-label="Valable jusqu\'au" type="date" value="2027-09-30" style="' + champ + '">' +
-        '<p style="font-size:13px;margin:0">Formule payée</p><select id="gen-nb" aria-label="Formule payée" style="' + champ + '"><option value="1">1 classe : 50 000 GNF</option><option value="2">2 classes, même chargé(e) : 80 000 GNF</option><option value="6">Jusqu\'à 6 classes : 200 000 GNF</option><option value="">Illimité : 350 000 GNF</option></select>' +
+        '<p style="font-size:13px;margin:0">Formule payée</p><select id="gen-nb" aria-label="Formule payée" style="' + champ + '"><option value="1">1 classe : 50 000 GNF</option><option value="2">2 classes (multigrade) : 80 000 GNF</option><option value="6">Jusqu\'à 6 classes : 200 000 GNF</option><option value="">Illimité : 350 000 GNF</option></select>' +
         '<textarea id="gen-code" aria-label="Code créé" readonly style="' + champ + ';height:70px"></textarea>' +
         '<button type="button" id="gen-ok" style="' + bouton + ';background:#1a3a2a;color:#fff">Créer le code</button><button type="button" id="gen-copie" style="' + bouton + '">Copier</button><button type="button" id="gen-envoi" style="' + bouton + '">Envoyer</button><button type="button" id="gen-oter" style="' + bouton + ';color:#b3261e">Verrouiller</button>'
         : '<p style="font-size:13px">Saisissez votre <b>mot de passe</b> (ou votre phrase secrète).</p><input id="gen-phrase" type="password" aria-label="Mot de passe ou phrase secrète" autocomplete="off" style="' + champ + '"><button type="button" id="gen-deverrouiller" style="' + bouton + ';background:#1a3a2a;color:#fff">Déverrouiller</button>') +
