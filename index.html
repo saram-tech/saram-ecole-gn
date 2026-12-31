@@ -157,7 +157,7 @@ div:has(>.gn-lig){display:grid!important;grid-template-columns:1fr 1fr;column-ga
 .grp.barre>.grpc button{font-size:1em!important;min-height:2.8em!important;height:auto!important;padding:.6em 1em!important;width:100%!important;text-align:left;white-space:normal;flex-shrink:0;}
 
 
-/* ===== PAGE DE CONNEXION : une seule mise en page (v2.61.52) =====
+/* ===== PAGE DE CONNEXION : une seule mise en page (v2.61.53) =====
    La page est dessinée à taille fixe puis mise à l'échelle de l'écran (script en fin de fichier).
    data-m : "l" = paysage, "c" = paysage bas (téléphone), "p" = portrait. */
 .cnx{position:fixed;left:0;top:0;width:100%;height:100%;transform-origin:0 0;overflow:hidden auto;display:grid;gap:8px 14px;padding:10px 14px;background:#f4ead0;color:#08130f;justify-items:center;align-content:start;grid-template-columns:minmax(0,1fr);}
@@ -673,7 +673,7 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.52";
+var APP_VERSION = "2.61.54";
 var APP_BUILD = "31/12/2026";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -13659,6 +13659,16 @@ function ajuster(){
   c.style.height=(h/k)+"px";c.style.transform="scale("+k+")";
 }
 addEventListener("resize",ajuster);addEventListener("load",ajuster);setInterval(ajuster,400);
+})();
+</script>
+<script>/* Portrait téléphone : réserve sous la page pour que la photo et l'adresse passent au-dessus des barres Android */
+(function(){
+var st=document.createElement("style");
+st.textContent=".cnx[data-m=p]{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;overscroll-behavior:contain}"
++"@media (pointer:coarse) and (max-width:600px){.cnx[data-m=p]{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}}"
++"body.cnx-defile:has(.cnx[data-m=p]) #lic-flot{display:none!important}";
+document.head.appendChild(st);
+document.addEventListener("scroll",function(e){var c=e.target;if(c&&c.classList&&c.classList.contains("cnx"))document.body.classList.toggle("cnx-defile",c.scrollTop>20);},true);
 })();
 </script>
 </body>
