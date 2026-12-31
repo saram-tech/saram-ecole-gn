@@ -269,6 +269,58 @@ div:has(>.gn-lig){display:grid!important;grid-template-columns:1fr 1fr;column-ga
 .mo:has(.gn-lig) div{margin-bottom:4px!important;}
 .mo:has(.gn-lig) .pied .ab{min-height:0!important;padding-top:5px!important;padding-bottom:5px!important;font-size:11px!important;}
 }
+/* Menus « Plus » et « Menu » : grands et proportionnels à l'écran */
+.grp.barre>.grpc{font-size:clamp(17px,calc(12px + .6vw),22px)!important;width:max-content!important;min-width:min(18em,92vw)!important;max-width:94vw!important;max-height:72vh!important;max-height:72dvh!important;overflow-y:auto!important;box-sizing:border-box;}
+.grp.barre>.grpc button{font-size:1em!important;min-height:2.8em!important;height:auto!important;padding:.6em 1em!important;width:100%!important;text-align:left;white-space:normal;flex-shrink:0;}
+/* Connexion dynamique : tout suit la taille de l'écran */
+@media (orientation:landscape){
+html body .cnx{--u:min(.125vw,.2777vh);--u:min(.125vw,.2777dvh);grid-template-columns:minmax(0,1fr) calc(300*var(--u)) minmax(0,1fr);grid-template-rows:calc(50*var(--u)) minmax(0,1fr) auto;column-gap:calc(10*var(--u));padding:calc(6*var(--u));height:100vh;height:100dvh;min-height:0;overflow:auto;}
+html body .cnx .cnx-rep{grid-area:1/1;}
+html body .cnx .cnx-carte-g{grid-area:2/1;width:100%;height:100%;min-height:0;object-fit:contain;}
+html body .cnx .cnx-col{grid-area:1/2/4/3;align-self:center;}
+html body .cnx .cnx-legende{grid-area:1/3/4/4;align-self:start;}
+html body .cnx .cnx-photo{grid-area:1/3/4/4;align-self:end;min-height:0;}
+html body .cnx .cnx-col{max-width:none;}
+html body .cnx .cnx-rep div{font-size:calc(16*var(--u));}
+html body .cnx .cnx-rep p{font-size:calc(13.5*var(--u));}
+html body .cnx .cnx-legende,html body .cnx .cnx-regions,html body .cnx .cnx-legende b{font-size:calc(9*var(--u));}
+html body .cnx .cnx-legende small{font-size:calc(8*var(--u));}
+html body .cnx .cnx-legende{max-width:none;}
+html body .cnx .cnx-pref{position:static;grid-area:3/1;width:100%;max-width:none;padding:0;font-size:calc(9*var(--u));line-height:1.2;}
+html body .cnx .cnx-pref>b{font-size:calc(10*var(--u));}
+html body .cnx .cnx-photo{max-width:none;margin-bottom:calc(30*var(--u));height:calc(100% - 190*var(--u));}
+html body .cnx .cnx-mail{font-size:calc(12*var(--u));}
+html body:has(.cnx) #lic-flot{left:auto!important;top:auto!important;right:calc(8*var(--u, 1px))!important;bottom:4px!important;}
+html body .cnx .cnx-carte{padding:calc(4*var(--u)) calc(10*var(--u)) calc(6*var(--u));}
+html body .cnx .cnx-carte h1{font-size:calc(27*var(--u));line-height:1.15;margin:0;}
+html body .cnx .cnx-sous{font-size:calc(11*var(--u));margin:0 0 calc(2*var(--u));line-height:1.2;}
+html body .cnx .cnx-sous small{font-size:calc(10*var(--u));}
+html body .cnx .cnx-ch,html body .cnx .cnx-msg{font-size:calc(13*var(--u));margin-bottom:calc(3*var(--u));}
+html body .cnx .cnx-carte select,html body .cnx .cnx-carte input{height:calc(36*var(--u));font-size:calc(16*var(--u));}
+html body .cnx .cnx-oeil{height:calc(34*var(--u));font-size:calc(17*var(--u));}
+html body .cnx .cnx-lien{font-size:calc(13*var(--u));}
+html body .cnx .cnx-ok{height:calc(38*var(--u));font-size:calc(16*var(--u));}
+html body .cnx .cnx-carte form>.cnx-non{height:calc(36*var(--u));font-size:calc(12*var(--u));}
+html body .cnx .cnx-ecole img{width:calc(30*var(--u));}
+html body .cnx .cnx-ecole b{font-size:calc(13*var(--u));}
+html body .cnx .cnx-ecole span{font-size:calc(11*var(--u));}
+}
+@media (orientation:portrait) and (max-width:600px){
+html body .cnx{--u:.2564vw;}
+html body .cnx .cnx-carte{padding:calc(4*var(--u)) calc(10*var(--u)) calc(6*var(--u));}
+html body .cnx .cnx-carte h1{font-size:calc(27*var(--u));line-height:1.15;margin:0;}
+html body .cnx .cnx-sous{font-size:calc(11*var(--u));margin:0 0 calc(2*var(--u));line-height:1.2;}
+html body .cnx .cnx-sous small{font-size:calc(10*var(--u));}
+html body .cnx .cnx-ch,html body .cnx .cnx-msg{font-size:calc(13*var(--u));margin-bottom:calc(3*var(--u));}
+html body .cnx .cnx-carte select,html body .cnx .cnx-carte input{height:calc(36*var(--u));font-size:calc(16*var(--u));}
+html body .cnx .cnx-oeil{height:calc(34*var(--u));font-size:calc(17*var(--u));}
+html body .cnx .cnx-lien{font-size:calc(13*var(--u));}
+html body .cnx .cnx-ok{height:calc(38*var(--u));font-size:calc(16*var(--u));}
+html body .cnx .cnx-carte form>.cnx-non{height:calc(36*var(--u));font-size:calc(12*var(--u));}
+html body .cnx .cnx-ecole img{width:calc(30*var(--u));}
+html body .cnx .cnx-ecole b{font-size:calc(13*var(--u));}
+html body .cnx .cnx-ecole span{font-size:calc(11*var(--u));}
+}
 </style>
 </head>
 <body>
@@ -330,6 +382,7 @@ var _React = React,
   useEffect = _React.useEffect,
   useRef = _React.useRef;
 
+function gnEnvoyer(t){if(!t)return;if(navigator.share)navigator.share({text:t})["catch"](function(){});else location.href="sms:?body="+encodeURIComponent(t);}
 // ═══ SUPABASE ═══
 var SURL = "https://ptnyzuxfvaarreirnjdq.supabase.co";
 var SKEY = "sb_publishable__aihjTwcN_ZVF__oXzarWA_jbBRhPHa";
@@ -709,7 +762,7 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.40";
+var APP_VERSION = "2.61.49";
 var APP_BUILD = "31/12/2026";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -3207,7 +3260,7 @@ function bSig(h, sg) {
   return "<div class=\"sigb\" style=\"margin-top:16px;break-inside:avoid;page-break-inside:avoid\"><div style=\"text-align:center;font-size:10pt;margin-bottom:18px\">Fait à <span style=\"display:inline-block;min-width:110px;border-bottom:1px dotted #555;text-align:center\">".concat(esc(h.ep) || "&nbsp;", "</span> le <span style=\"display:inline-block;min-width:85px;border-bottom:1px dotted #555;text-align:center\">").concat(h.vierge ? "……/……/………" : toDay(), "</span></div><div style=\"display:flex;justify-content:space-between;text-align:center;font-size:10pt;margin-bottom:36px\">").concat(["gauche", "centre", "droite"].map(function (p) {
     return "<div style=\"flex:1\"><b>".concat(canTit(sg[p].titre), "</b></div>");
   }).join(""), "</div><div style=\"display:flex;justify-content:space-between;text-align:center\">").concat(["gauche", "centre", "droite"].map(function (p) {
-    return "<div style=\"flex:1;padding:0 8px\">".concat(sg[p].nom ? "<div style=\"border-top:1px solid #444;padding-top:3px;font-weight:600\">".concat(sg[p].nom, "</div>") : "<div style=\"border-top:1px dotted #aaa;padding-top:3px;color:#555\">".concat(D, "</div>"), "</div>");
+    return "<div style=\"flex:1;padding:0 8px\">".concat(sg[p].nom ? "<div style=\"border-top:1px solid #444;padding-top:3px;font-weight:600;white-space:nowrap\">".concat(sg[p].nom, "</div>") : "<div style=\"border-top:1px dotted #aaa;padding-top:3px;color:#555\">".concat(D, "</div>"), "</div>");
   }).join(""), "</div></div>");
 }
 // Fiches de résultats : statistiques et signataires vont toujours ensemble, sur la même page
@@ -3813,7 +3866,8 @@ function SigBlk(_ref29) {
       style: {
         borderTop: "1px solid #444",
         paddingTop: 3,
-        fontSize: 11,
+        fontSize: "clamp(8px,2.6vw,11px)",
+        whiteSpace: "nowrap",
         fontWeight: 600
       }
     }, sigs[p].nom) : /*#__PURE__*/React.createElement("div", {
@@ -4545,7 +4599,7 @@ function pCahier(_ref43) {
         var _ref45 = _slicedToArray(_ref44, 2),
           m = _ref45[1];
         return "<td>".concat(!e ? "" : t ? virg(esc((_e$notes$t = e.notes[t]) === null || _e$notes$t === void 0 ? void 0 : _e$notes$t[m])) : annMat(e, m), "</td>");
-      }).join(""), "<td>").concat(t && r ? V(r.c[t].total) : "", "</td><td>").concat(q ? q.rang : "", "</td><td>").concat(q && q.c[t].moy !== null ? gObs(q.c[t].moy) : "", "</td>").concat(k === 0 ? "<td rowspan=\"4\"><b>".concat(r ? V(r.c.moyAnn) : "", "</b></td>") : "", "</tr>");
+      }).join(""), "<td>").concat(t && r ? V(r.c[t].total) : "", "</td>").concat(k === 0 ? "<td rowspan=\"4\"><b>".concat(r ? V(r.c.moyAnn) : "", "</b></td>") : "", "<td>").concat(q ? q.rang : "", "</td><td>").concat(q && q.c[t].moy !== null ? gObs(q.c[t].moy) : "", "</td>", "</tr>");
     }).join("") + "</tbody>";
   };
   var v = thM;
@@ -4553,7 +4607,7 @@ function pCahier(_ref43) {
     var _ref47 = _slicedToArray(_ref46, 1),
       x = _ref47[0];
     return v(x);
-  }).join("")).concat(v("TOTAL GÉNÉRAL")).concat(v("RANG"), "<th>OBS.</th>").concat(v("MOYENNES ANNUELLES"), "</tr></thead>");
+  }).join("")).concat(v("TOTAL GÉNÉRAL")).concat(v("MOYENNES ANNUELLES")).concat(v("RANG"), "<th>OBS.</th></tr></thead>");
   var pages = [];
   var par = PRN.t >= 16 ? 3 : PRN.t >= 13 ? 4 : 5; // élèves par page selon la taille de police
   var _loop = function _loop(i) {
@@ -5072,7 +5126,7 @@ function Groupe(_ref57) {
   return /*#__PURE__*/React.createElement("details", {
     ref: d,
     onToggle: placer,
-    className: "grp np"
+    className: fermer ? "grp np barre" : "grp np"
   }, /*#__PURE__*/React.createElement("summary", {
     className: "ab",
     style: {
@@ -7716,7 +7770,7 @@ function FormInscription(_ref95) {
     return /*#__PURE__*/React.createElement("label", {
       key: k
     }, l, /*#__PURE__*/React.createElement("input", {
-      style: st,
+      style: st, "data-p": k,
       type: type,
       autoCapitalize: k === "nom" || k === "matricule" ? "characters" : k === "prenom" ? "words" : undefined,
       value: f[k],
@@ -7733,6 +7787,8 @@ function FormInscription(_ref95) {
     }))) {
       setF(vide);
       setErr("");
+      var z = document.querySelector("[data-p=prenom]");
+      if (z) { z.focus(); z.scrollIntoView({ block: "center" }); }
     }
   };
   return /*#__PURE__*/React.createElement("div", {
@@ -11398,7 +11454,13 @@ function App() {
               return fetchRemoteVersion();
             case 4:
               v = _context12.sent;
-              if (!stop && v && vGt(v, APP_VERSION)) setNewVer(v);
+              if (!stop && v && vGt(v, APP_VERSION)) {
+                setNewVer(v);
+                var depuis = Number(localStorage.getItem("gnc_maj_t")) || Date.now();
+                localStorage.setItem("gnc_maj_t", String(depuis));
+                if (Date.now() - depuis >= 86400000 && !sessionStorage.getItem("gnc_maj_essai")) { sessionStorage.setItem("gnc_maj_essai", "1"); applyUpdate(); }
+                else if (Date.now() - Number(sessionStorage.getItem("gnc_maj_dit") || 0) >= 3600000) { sessionStorage.setItem("gnc_maj_dit", String(Date.now())); annonce("Nouvelle version " + v + " disponible : faites la mise à jour."); }
+              } else if (v) localStorage.removeItem("gnc_maj_t");
             case 6:
             case "end":
               return _context12.stop();
@@ -11429,13 +11491,13 @@ function App() {
   useEffect(function () {
     if (session) sessionStorage.setItem("gn_sess", JSON.stringify(session));else sessionStorage.removeItem("gn_sess");
   }, [session]);
-  // Verrouillage après une heure d'inactivité
+  // Verrouillage après 2 minutes d'inactivité
   useEffect(function () {
     if (!session) {
       sessionStorage.removeItem("gn_act");
       return;
     }
-    var DELAI = 60 * 60 * 1000,
+    var DELAI = 2 * 60 * 1000,
       noter = function noter() {
         return sessionStorage.setItem("gn_act", String(Date.now()));
       };
@@ -11461,7 +11523,7 @@ function App() {
       if (trop()) verrouiller();
     };
     if (!sessionStorage.getItem("gn_act")) noter();else controle();
-    var ev = ["pointerdown", "keydown", "wheel", "touchstart", "touchmove"];
+    var ev = ["input", "pointerdown", "keydown", "wheel", "touchstart", "touchmove"];
     ev.forEach(function (e) {
       return window.addEventListener(e, activite, {
         capture: true,
@@ -11469,7 +11531,7 @@ function App() {
       });
     });
     document.addEventListener("visibilitychange", controle);
-    var iv = setInterval(controle, 15000);
+    var iv = setInterval(controle, 5000);
     return function () {
       clearInterval(iv);
       ev.forEach(function (e) {
@@ -13578,9 +13640,9 @@ oPW("<div class='unepage'>"+bHdr(E)+bTit(o==="reg"?"RÈGLEMENT INTÉRIEUR DE LA 
     d.innerHTML = '<div style="background:#fff;color:#111;border-radius:12px;padding:18px;max-width:380px;width:100%;max-height:90vh;overflow:auto"><b style="font-size:16px">🔑 Générer un code client</b>' +
       (cle ? '<p style="font-size:13px;margin:10px 0 4px">Identifiant de l\'appareil du client</p><input id="gen-id" aria-label="Identifiant du client" maxlength="8" autocapitalize="characters" style="' + champ + '">' +
         '<p style="font-size:13px;margin:0">Valable jusqu\'au</p><input id="gen-fin" aria-label="Valable jusqu\'au" type="date" value="2027-09-30" style="' + champ + '">' +
-        '<p style="font-size:13px;margin:0">Formule payée</p><select id="gen-nb" aria-label="Formule payée" style="' + champ + '"><option value="1">1 classe : 50 000 GNF</option><option value="6">Jusqu\'à 6 classes : 200 000 GNF</option><option value="">Illimité : 350 000 GNF</option></select>' +
+        '<p style="font-size:13px;margin:0">Formule payée</p><select id="gen-nb" aria-label="Formule payée" style="' + champ + '"><option value="1">1 classe : 50 000 GNF</option><option value="2">2 classes, même chargé(e) : 80 000 GNF</option><option value="6">Jusqu\'à 6 classes : 200 000 GNF</option><option value="">Illimité : 350 000 GNF</option></select>' +
         '<textarea id="gen-code" aria-label="Code créé" readonly style="' + champ + ';height:70px"></textarea>' +
-        '<button type="button" id="gen-ok" style="' + bouton + ';background:#1a3a2a;color:#fff">Créer le code</button><button type="button" id="gen-copie" style="' + bouton + '">Copier</button><button type="button" id="gen-oter" style="' + bouton + ';color:#b3261e">Verrouiller</button>'
+        '<button type="button" id="gen-ok" style="' + bouton + ';background:#1a3a2a;color:#fff">Créer le code</button><button type="button" id="gen-copie" style="' + bouton + '">Copier</button><button type="button" id="gen-envoi" style="' + bouton + '">Envoyer</button><button type="button" id="gen-oter" style="' + bouton + ';color:#b3261e">Verrouiller</button>'
         : '<p style="font-size:13px">Saisissez votre <b>mot de passe</b> (ou votre phrase secrète).</p><input id="gen-phrase" type="password" aria-label="Mot de passe ou phrase secrète" autocomplete="off" style="' + champ + '"><button type="button" id="gen-deverrouiller" style="' + bouton + ';background:#1a3a2a;color:#fff">Déverrouiller</button>') +
       '<p id="gen-msg" role="status" style="font-size:13px;color:#b3261e;min-height:16px;margin:6px 0"></p><button type="button" id="gen-non" style="' + bouton + '">Fermer</button></div>';
     document.body.appendChild(d);
@@ -13613,6 +13675,7 @@ oPW("<div class='unepage'>"+bHdr(E)+bTit(o==="reg"?"RÈGLEMENT INTÉRIEUR DE LA 
       q("#gen-code").value = fin + (q("#gen-nb").value ? "-" + q("#gen-nb").value : "") + "-" + serie + "." + btoa(String.fromCharCode.apply(null, new Uint8Array(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
       dire("");
     };
+    q("#gen-envoi").onclick = function () { var c = q("#gen-code").value; if (!c) return dire("Créez d'abord le code."); gnEnvoyer("Saram École GN, votre code d'activation : " + c); };
     q("#gen-copie").onclick = function () {
       var z = q("#gen-code");
       if (!z.value) return dire("Créez d'abord un code.");
