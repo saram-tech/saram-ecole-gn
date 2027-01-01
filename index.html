@@ -246,7 +246,7 @@ body:has(.cnx[data-m="p"]) #lic-flot::before{content:"🔑";font-size:15px;}
 <dialog class="gd" id="guide-gn" aria-labelledby="guide-t"><div>
 <h2 id="guide-t">Guide d’utilisation</h2>
 <details id="apropos-gn"><summary style="cursor:pointer;font-weight:700;padding:8px 0">ℹ️ À propos de l’application</summary>
-<ul><li><b>Saram École GN</b> : notes, élèves et documents scolaires.</li><li>Version gratuite, numéro 2.61.69 du 01/01/2027.</li><li>Contact : <a href="mailto:bahousmane611@gmail.com">bahousmane611@gmail.com</a>, WhatsApp +224 622 31 46 95.</li><li>Gardez régulièrement une copie de sauvegarde (💾) hors de l’appareil.</li></ul></details>
+<ul><li><b>Saram École GN</b> : notes, élèves et documents scolaires.</li><li>Version gratuite, numéro 2.61.70 du 01/01/2027.</li><li>Contact : <a href="mailto:bahousmane611@gmail.com">bahousmane611@gmail.com</a>, WhatsApp +224 622 31 46 95.</li><li>Gardez régulièrement une copie de sauvegarde (💾) hors de l’appareil.</li></ul></details>
 <h3>1. Se connecter</h3><ul><li>Choisissez « Administrateur » ou « Visiteur », tapez le mot de passe, puis « Se connecter ».</li><li>En cas d’oubli, touchez « Mot de passe oublié ? » : le code est fourni par l’administrateur.</li></ul>
 <h3>2. Préparer l’école (administrateur)</h3><ol><li>Menu, puis « ⚙️ En-tête » : renseignez les informations qui figurent sur les documents.</li><li>Menu, puis « 🏫 Classes » : ajoutez vos classes.</li><li>Onglet « Inscription » : inscrivez les élèves ou importez une liste.</li></ol>
 <h3>3. Travailler au quotidien</h3><ul><li><b>Saisie</b> : entrez les notes, ou importez-les.</li><li><b>Résultats</b> : consultez les résultats du trimestre.</li><li>Sous « Plus » : <b>Fin d’An.</b>, <b>Par matière</b> et <b>Âges</b>.</li></ul>
@@ -676,7 +676,7 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.69";
+var APP_VERSION = "2.61.70";
 var APP_BUILD = "01/01/2027";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -13623,7 +13623,7 @@ else if(W>H){m=H<500?"c":"l";s=m==="c"?Math.min(W/820,H/480):Math.min(W/1100,H/6
 else{m="p";s=Math.min(W/390,H/720,1.5);}
 var k=[W,H,m,s].join();
 c.dataset.m=m;c.dataset.s=s;c.dataset.w=W;
-c.style.width=W/s+"px";c.style.height=H/s+"px";c.style.transform="scale("+s+")";
+c.style.width=W/s+"px";c.style.height=H/s+"px";c.style.transform="";c.style.zoom=s;
 var g=c.querySelector(".cnx-carte-g");
 if(g){if(m!=="p")g.style.height="";else{var r=c.querySelector(".cnx-rep"),col=c.querySelector(".cnx-col");
 g.style.height=Math.max(110,Math.min(380,H/s-r.offsetHeight-col.offsetHeight-36))+"px";}}
@@ -13653,13 +13653,13 @@ function ajuster(){
   var c=document.querySelector(".cnx");if(!c){cle="";return}
   var a=document.activeElement;if(a&&a.tagName==="INPUT"&&c.classList.contains("tel"))return;
   var w=innerWidth,h=innerHeight,tel=w>h&&h<=600;
-  if(!tel){if(c.classList.contains("tel")){c.classList.remove("tel");c.style.width=c.style.height=c.style.transform="";cle=""}return}
+  if(!tel){if(c.classList.contains("tel")){c.classList.remove("tel");c.style.width=c.style.height=c.style.transform=c.style.zoom="";cle=""}return}
   var k0=w+"x"+h+":"+c.textContent.length;
   if(k0===cle&&c.classList.contains("tel"))return;cle=k0;
-  c.classList.add("tel");c.style.transform="";c.style.width="1220px";c.style.height="auto";
+  c.classList.add("tel");c.style.transform="";c.style.zoom="";c.style.width="1220px";c.style.height="auto";
   var k=1;
   for(var i=0;i<3;i++){var haut=0;[].forEach.call(c.children,function(e){haut=Math.max(haut,e.offsetTop+e.offsetHeight)});k=Math.min(w/1220,h/(haut+14));c.style.width=(w/k)+"px"}
-  c.style.height=(h/k)+"px";c.style.transform="scale("+k+")";
+  c.style.height=(h/k)+"px";c.style.zoom=k;
 }
 addEventListener("resize",ajuster);addEventListener("load",ajuster);setInterval(ajuster,400);
 })();
