@@ -248,11 +248,11 @@ html,body{overscroll-behavior-y:none}</style>
 <dialog class="gd" id="guide-gn" aria-labelledby="guide-t"><div>
 <h2 id="guide-t">Guide d’utilisation</h2>
 <details id="apropos-gn"><summary style="cursor:pointer;font-weight:700;padding:8px 0">ℹ️ À propos de l’application</summary>
-<ul><li><b>Saram École GN</b> : notes, élèves et documents scolaires.</li><li>Version gratuite, numéro 2.61.73 du 01/01/2027.</li><li>Contact : <a href="mailto:bahousmane611@gmail.com">bahousmane611@gmail.com</a>, WhatsApp +224 622 31 46 95.</li><li>Gardez régulièrement une copie de sauvegarde (💾) hors de l’appareil.</li></ul></details>
+<ul><li><b>Saram École GN</b> : notes, élèves et documents scolaires.</li><li>Version gratuite, numéro 2.61.80 du 01/01/2027.</li><li>Contact : <a href="mailto:bahousmane611@gmail.com">bahousmane611@gmail.com</a>, WhatsApp +224 622 31 46 95.</li><li>Gardez chaque semaine une copie de sauvegarde hors de l’appareil : bouton 🖨️, « 📦 Exporter tout / Importer ».</li></ul></details>
 <h3>1. Se connecter</h3><ul><li>Choisissez « Administrateur » ou « Visiteur », tapez le mot de passe, puis « Se connecter ».</li><li>En cas d’oubli, touchez « Mot de passe oublié ? » : le code est fourni par l’administrateur.</li></ul>
 <h3>2. Préparer l’école (administrateur)</h3><ol><li>Menu, puis « ⚙️ En-tête » : renseignez les informations qui figurent sur les documents.</li><li>Menu, puis « 🏫 Classes » : ajoutez vos classes.</li><li>Onglet « Inscription » : inscrivez les élèves ou importez une liste.</li></ol>
 <h3>3. Travailler au quotidien</h3><ul><li><b>Saisie</b> : entrez les notes, ou importez-les.</li><li><b>Résultats</b> : consultez les résultats du trimestre.</li><li>Sous « Plus » : <b>Fin d’An.</b>, <b>Par matière</b> et <b>Âges</b>.</li></ul>
-<h3>4. Imprimer et enregistrer</h3><ul><li>🖨️ : imprimer ou exporter un document.</li><li>💾 : enregistrer. Gardez régulièrement une copie de sauvegarde hors de l’appareil.</li><li>↶ ↷ : annuler ou rétablir. La corbeille permet de retrouver ce qui a été supprimé.</li></ul>
+<h3>4. Imprimer et enregistrer</h3><ul><li>🖨️ : imprimer ou exporter un document.</li><li>💾 : enregistrer sur cet appareil. Pour la copie de sauvegarde : bouton 🖨️, « 📦 Exporter tout / Importer », « ⬇️ Créer le dossier (.zip) », puis envoyez-la hors de l’appareil.</li><li>↶ ↷ : annuler ou rétablir. La corbeille permet de retrouver ce qui a été supprimé.</li></ul>
 <h3>5. Bons réflexes</h3><ul><li>Changez les mots de passe d’origine (Menu, « 🔑 Mot de passe »).</li><li>Déconnectez-vous avant de prêter l’appareil (Menu, « 🚪 Déconnexion »).</li><li>« Réinitialiser la classe » efface des données : sauvegardez avant.</li></ul>
 <h3>Besoin d’aide ?</h3><ul><li>Assistance par WhatsApp : <b>+224 622 31 46 95</b></li></ul>
 </div><form method="dialog"><button>Fermer</button></form></dialog>
@@ -678,7 +678,7 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.73";
+var APP_VERSION = "2.61.80";
 var APP_BUILD = "01/01/2027";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -739,6 +739,7 @@ function _fetchRemoteVersion() {
   return _fetchRemoteVersion.apply(this, arguments);
 }
 function applyUpdate() {
+  if (!navigator.onLine) { alert("Pas d’internet : vous pouvez continuer à travailler."); return; }
   return _applyUpdate.apply(this, arguments);
 } // ═══ INSTALLATION ET HORS CONNEXION ═══
 function _applyUpdate() {
@@ -786,8 +787,7 @@ function _applyUpdate() {
         case 19:
           _context21.prev = 19;
           _context21.t0 = _context21["catch"](0);
-          alert("Mise à jour impossible sans bonne connexion. L'application actuelle reste utilisable.");
-          location.reload();
+          alert("Connexion insuffisante : vous pouvez continuer à travailler.");
         case 23:
         case "end":
           return _context21.stop();
@@ -4172,6 +4172,7 @@ function ExportDlg(_ref32) {
             _context2.t10 = _context2.sent;
             _context2.t11 = racine + ".zip";
             (0, _context2.t9)(_context2.t10, _context2.t11);
+            if (fmts.imp) try { localStorage.setItem("gn_copie", String(Date.now())); } catch (e) {}
             setEtat("✅ ".concat(fichiers.length, " fichier(s) dans « ").concat(racine, ".zip » (dossier Téléchargements).").concat(fmts.xlsx && !window.ExcelJS ? " Excel indisponible sans connexion." : ""));
             _context2.next = 61;
             break;
@@ -11407,18 +11408,19 @@ function App() {
   useEffect(function () {
     if (session) sessionStorage.setItem("gn_sess", JSON.stringify(session));else sessionStorage.removeItem("gn_sess");
   }, [session]);
-  // Verrouillage après 2 minutes d'inactivité
+  // Verrouillage après 5 minutes d'inactivité
   useEffect(function () {
     if (!session) {
       sessionStorage.removeItem("gn_act");
       return;
     }
-    var DELAI = 2 * 60 * 1000,
+    var delaiVerrou = function () { return (document.getElementById("gen") ? 10 : 5) * 60 * 1000; }, /* 10 min quand la fenêtre des codes est ouverte (aller sur WhatsApp) */
+      
       noter = function noter() {
         return sessionStorage.setItem("gn_act", String(Date.now()));
       };
     var trop = function trop() {
-      return Date.now() - Number(sessionStorage.getItem("gn_act") || Date.now()) >= DELAI;
+      return Date.now() - Number(sessionStorage.getItem("gn_act") || Date.now()) >= delaiVerrou();
     };
     var verrouiller = function verrouiller() {
       setShowRC(false);
@@ -11869,7 +11871,9 @@ function App() {
   };
   var setACl = setAClR;
   // À chaque ouverture : choix de la classe ; trimestre mémorisé par classe sur cet appareil
-  var _useState183 = useState("classe"),
+  var repr = useRef(null);
+  if (repr.current === null) { try { repr.current = session && JSON.parse(sessionStorage.getItem("gn_reprise")) || false; } catch (e) { repr.current = false; } }
+  var _useState183 = useState(repr.current ? null : "classe"),
     _useState184 = _slicedToArray(_useState183, 2),
     accueil = _useState184[0],
     setAccueil = _useState184[1];
@@ -11905,6 +11909,19 @@ function App() {
       setAccueil(null);
     } else setAccueil("tri");
   }, [aCl]);
+  // Après une actualisation : retour direct à la même classe et au même trimestre
+  useEffect(function () {
+    var r = repr.current;
+    if (!r) return;
+    repr.current = false;
+    if (appState.availableClasses.includes(r.c)) { setAClR(r.c); setATriR(r.t); } else setAccueil("classe");
+  }, []);
+  useEffect(function () {
+    try {
+      if (session && !accueil) sessionStorage.setItem("gn_reprise", JSON.stringify({ c: aCl, t: aTri }));
+      else if (!session) sessionStorage.removeItem("gn_reprise");
+    } catch (e) {}
+  }, [session, accueil, aCl, aTri]);
   var setATab = setATabR;
   var cd = appState.classesData[aCl] || mCl(aCl);
   var sigs = cd.sigs,
@@ -12936,7 +12953,7 @@ function App() {
       titre: actif ? actif.l : "Plus",
       fermer: true,
       fond: actif ? "#8a6a20" : "#555"
-    }, autres.map(bouton)), /*#__PURE__*/React.createElement("button", { type: "button", className: "ab", "aria-label": "Actualiser", title: "Actualiser l'application", onClick: function () { if (confirm("Actualiser l’application ?\nEnregistrez d’abord vos saisies (💾).")) applyUpdate(); }, style: { background: "#0b5a43", color: "#fff", minWidth: 34, justifyContent: "center" } }, "⟳", /*#__PURE__*/React.createElement("span", { className: "masque" }, " Actualiser")));
+    }, autres.map(bouton)), /*#__PURE__*/React.createElement("button", { type: "button", className: "ab", "aria-label": "Actualiser", title: "Actualiser l'application", onClick: function () { if (document.activeElement) document.activeElement.blur(); setTimeout(applyUpdate, 300); /* les saisies sont déjà enregistrées automatiquement */ }, style: { background: "#0b5a43", color: "#fff", minWidth: 34, justifyContent: "center" } }, "⟳", /*#__PURE__*/React.createElement("span", { className: "masque" }, " Actualiser")));
   }(), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
@@ -13529,7 +13546,6 @@ oPW("<div class='unepage'>"+bHdr(E)+bTit(o==="reg"?"RÈGLEMENT INTÉRIEUR DE LA 
 // puis reste sur l'appareil sous une forme que la page peut utiliser mais pas recopier.
 (function () {
   var COFFRE = {"sel": "PWd0NQVuf9yBLa2FmQAvNg==", "iv": "yP2dwGswdLXqGMOF", "data": "QN6Uk7wgoxdobvcweGjTCGYznWeT9tiRKC5tg/i92mR+DAgAQ7evaswy0l877DjOdn4ghopErczmFVdei1V5IHVeq71c56kjiqjDgWRvGFb17+40H4CcvtXHOlkCjGMigBbC5oxlHqWthMo7aNNnkkA1T3YJwRMnp7jKNJm3rR1oEifgpMQUNAVLn0fDmFLthU+aUbIkrtwHt+yAsJeboS/dVRtYtTMvUdIvsU7dxIPM66xSB1aVxSaa7JzU26rP"};
-  var COFFRE_MDP = {"sel": "hLxAmMfSDUZRC9RmCx3CzA==", "iv": "dMcCJokOjV3Lnl6+", "data": "UP5lB9Rxqlz4lxxG1Zq2GapdPRGan1TOEWAlokc2B3lhphuPaEDWWUclHVB5EHryKxB8bhjHFsvLa+XXIQTMSzp8/+WDyW15zEmMxHQtgpKMqJKVNqz30N4NyVP9vruFyJ5TPCmI+yEBbkaEBCCGcq9yB8qiezXAh1kYUlxJ8FQvQEk6h0kXQVpY8x90KGqIK3cxoW+RgA+rHz9ZF73550NPTW9WW+3KmuNDWZmda92GWCi/pMeoL270cH4Df4q4"}; // même clé, ouverte par le mot de passe
   var ALGO = { name: "ECDSA", namedCurve: "P-256" };
   function admin() { try { return JSON.parse(sessionStorage.getItem("gn_sess")).role === "admin"; } catch (e) { return false; } }
   function coffre(mode, action) {
@@ -13544,7 +13560,7 @@ oPW("<div class='unepage'>"+bHdr(E)+bTit(o==="reg"?"RÈGLEMENT INTÉRIEUR DE LA 
       };
     });
   }
-  // La clé n'est jamais gardée sur l'appareil : mot de passe demandé à chaque ouverture
+  // La clé n'est jamais gardée sur l'appareil : phrase secrète demandée à chaque ouverture
   try { indexedDB.deleteDatabase("saram_gen"); } catch (e) {}
   async function ouvrir(deverrouillee) {
     if (!admin() || document.getElementById("gen")) return;
@@ -13555,18 +13571,54 @@ oPW("<div class='unepage'>"+bHdr(E)+bTit(o==="reg"?"RÈGLEMENT INTÉRIEUR DE LA 
     var champ = "width:100%;box-sizing:border-box;padding:9px;margin:4px 0 10px;font-size:15px", bouton = "padding:10px 16px;border:0;border-radius:7px;margin:3px;font-weight:700";
     d.innerHTML = '<div style="background:#fff;color:#111;border-radius:12px;padding:18px;max-width:380px;width:100%;max-height:90vh;overflow:auto"><b style="font-size:16px">🔑 Générer un code client</b>' +
       (cle ? '<p style="font-size:13px;margin:10px 0 4px">Identifiant de l\'appareil du client</p><input id="gen-id" aria-label="Identifiant du client" maxlength="8" autocapitalize="characters" style="' + champ + '">' +
+        '<button type="button" id="gen-coller" style="' + bouton + ';margin:-4px 0 10px">📋 Coller l\'identifiant</button>' +
         '<p style="font-size:13px;margin:0">Valable jusqu\'au</p><input id="gen-fin" aria-label="Valable jusqu\'au" type="date" value="2027-09-30" style="' + champ + '">' +
         '<p style="font-size:13px;margin:0">Formule payée</p><select id="gen-nb" aria-label="Formule payée" style="' + champ + '"><option value="1">1 classe : 50 000 GNF</option><option value="2">2 classes (multigrade) : 80 000 GNF</option><option value="6">Jusqu\'à 6 classes : 200 000 GNF</option><option value="">Illimité : 350 000 GNF</option></select>' +
         '<textarea id="gen-code" aria-label="Code créé" readonly style="' + champ + ';height:70px"></textarea>' +
         '<button type="button" id="gen-ok" style="' + bouton + ';background:#1a3a2a;color:#fff">Créer le code</button><button type="button" id="gen-copie" style="' + bouton + '">Copier</button><button type="button" id="gen-envoi" style="' + bouton + '">Envoyer</button><button type="button" id="gen-oter" style="' + bouton + ';color:#b3261e">Verrouiller</button>'
-        : '<p style="font-size:13px">Saisissez votre <b>mot de passe</b> (ou votre phrase secrète).</p><input id="gen-phrase" type="password" aria-label="Mot de passe ou phrase secrète" autocomplete="off" style="' + champ + '"><button type="button" id="gen-deverrouiller" style="' + bouton + ';background:#1a3a2a;color:#fff">Déverrouiller</button>') +
+        : '<p style="font-size:13px">Saisissez votre <b>phrase secrète</b>.</p><input id="gen-phrase" type="password" aria-label="Phrase secrète" autocomplete="off" style="' + champ + '">' +
+        '<div><button type="button" id="gen-coller-ph" style="' + bouton + '">📋 Coller</button><button type="button" id="gen-fichier-btn" style="' + bouton + '">📁 Fichier</button><input type="file" id="gen-fichier" accept=".txt,text/plain" aria-label="Fichier de la phrase" hidden></div>' +
+        '<p style="font-size:13px;margin:8px 0 2px">Aller la copier dans :</p><div>' + [["WhatsApp","https://wa.me/224622314695"],["Gmail","https://mail.google.com/mail/"],["Google Docs","https://docs.google.com/document/"]].map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener noreferrer" style="' + bouton + ';display:inline-block;background:#e8f0ec;color:#0b3a30;text-decoration:none;font-size:13px">' + l[0] + '</a>'; }).join("") + '</div>' +
+        '<button type="button" id="gen-deverrouiller" style="' + bouton + ';background:#1a3a2a;color:#fff">Déverrouiller</button>') +
       '<p id="gen-msg" role="status" style="font-size:13px;color:#b3261e;min-height:16px;margin:6px 0"></p><button type="button" id="gen-non" style="' + bouton + '">Fermer</button></div>';
     document.body.appendChild(d);
     var q = function (s) { return d.querySelector(s); }, dire = function (t) { q("#gen-msg").textContent = t; };
     q("#gen-non").onclick = function () { d.remove(); };
     if (!cle) {
+      var colle = false, fichier = false;
+      /* Protection : après 3 échecs, attente qui double (30 s, 1 min… 15 min), même si l'on ferme la fenêtre */
+      var attente = function () { return Math.ceil((+localStorage.getItem("gn_gen_bloque") - Date.now()) / 1000) || 0; };
+      var echec = function () {
+        var n = (+localStorage.getItem("gn_gen_echecs") || 0) + 1;
+        localStorage.setItem("gn_gen_echecs", n);
+        if (n >= 3) localStorage.setItem("gn_gen_bloque", Date.now() + Math.min(900, 30 * Math.pow(2, n - 3)) * 1000);
+      };
+      /* La phrase tapée ou collée est effacée dès que l'on quitte l'application */
+      var cacher = function () { if (!d.isConnected) document.removeEventListener("visibilitychange", cacher); else if (document.hidden) { var z = q("#gen-phrase"); if (z) z.value = ""; } };
+      document.addEventListener("visibilitychange", cacher);
+      q("#gen-coller-ph").onclick = function () {
+        var non = function () { dire("Appuyez longuement dans la case puis choisissez Coller."); };
+        if (!navigator.clipboard || !navigator.clipboard.readText) return non();
+        navigator.clipboard.readText().then(function (t) { if (!t.trim()) return non(); q("#gen-phrase").value = t.trim(); colle = true; dire("Collé. Touchez Déverrouiller."); }, non);
+      };
+      q("#gen-fichier-btn").onclick = function () { q("#gen-fichier").click(); };
+      q("#gen-fichier").onchange = async function () {
+        var fic = this.files[0]; this.value = "";
+        if (!fic) return;
+        if (fic.size > 5000) return dire("Choisissez un petit fichier texte (.txt) contenant la phrase.");
+        var t = await fic.text(), essais = [t];
+        t.split(/\r?\n/).forEach(function (l) { if (l.trim()) { essais.push(l); if (l.indexOf(":") >= 0) essais.push(l.slice(l.indexOf(":") + 1)); } });
+        essais = essais.filter(function (x) { return x.replace(/[^A-Za-z0-9]/g, "").length >= 6; }).slice(0, 8);
+        if (attente() > 0) return dire("Trop d'essais. Réessayez dans " + attente() + " s.");
+        fichier = true;
+        for (var i = 0; i < essais.length && d.isConnected; i++) { q("#gen-phrase").value = essais[i].trim(); await q("#gen-deverrouiller").onclick(); }
+        fichier = false;
+        if (d.isConnected) { echec(); q("#gen-phrase").value = ""; dire("La phrase n'a pas été reconnue dans ce fichier."); }
+      };
       q("#gen-deverrouiller").onclick = async function () {
+        if (attente() > 0) return dire("Trop d'essais. Réessayez dans " + attente() + " s.");
         var p = q("#gen-phrase").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (!p) return dire("Saisissez d'abord la phrase.");
         dire("Vérification…");
         try {
           var oct = function (t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); };
@@ -13575,13 +13627,28 @@ oPW("<div class='unepage'>"+bHdr(E)+bTit(o==="reg"?"RÈGLEMENT INTÉRIEUR DE LA 
             var aes = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: oct(c.sel), iterations: 600000 }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
             return crypto.subtle.decrypt({ name: "AES-GCM", iv: oct(c.iv) }, aes, oct(c.data));
           };
-          var clair = await essai(COFFRE_MDP).catch(function () { return essai(COFFRE); });
+          var clair = await essai(COFFRE);
           var k = await crypto.subtle.importKey("jwk", JSON.parse(new TextDecoder().decode(clair)), ALGO, false, ["sign"]);
+          if (colle && navigator.clipboard) navigator.clipboard.writeText(" ").catch(function () {}); /* la phrase ne reste pas dans le presse-papiers */
+          localStorage.removeItem("gn_gen_echecs"); localStorage.removeItem("gn_gen_bloque");
           d.remove(); ouvrir(k);
-        } catch (err) { dire("Mot de passe incorrect."); }
+        } catch (err) { if (!fichier) echec(); dire("Phrase secrète incorrecte."); }
       };
       return;
     }
+    var poser = function (t) {
+      t = String(t || "").toUpperCase();
+      var mots = t.match(/\b[A-Z2-9]{8}\b/g) || [], avec = mots.filter(function (m) { return /[2-9]/.test(m); });
+      var id = /^\s*[A-Z2-9]{8}\s*$/.test(t) ? t.trim() : (avec.length === 1 ? avec[0] : "");
+      if (!id) return dire("Identifiant non trouvé : copiez seulement les 8 caractères."), false;
+      q("#gen-id").value = id; dire(""); return true;
+    };
+    q("#gen-id").addEventListener("paste", function (ev) { var t = ev.clipboardData && ev.clipboardData.getData("text"); if (t && poser(t)) ev.preventDefault(); });
+    q("#gen-coller").onclick = function () {
+      var non = function () { dire("Appuyez longuement dans la case puis choisissez Coller."); };
+      if (!navigator.clipboard || !navigator.clipboard.readText) return non();
+      navigator.clipboard.readText().then(poser, non);
+    };
     q("#gen-ok").onclick = async function () {
       var id = q("#gen-id").value.trim().toUpperCase(), fin = q("#gen-fin").value.replace(/-/g, "");
       q("#gen-code").value = "";
@@ -13698,6 +13765,24 @@ return caches.open(CACHE).then(function(c){return c.put(new URL("./index.html",b
 addEventListener("load",chercher);addEventListener("online",chercher);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)chercher();});
 setInterval(chercher,15*60000);setInterval(appliquer,5000);})();
+</script>
+<script>/* Rappel de la copie de sauvegarde : une fois par semaine, pour l'administrateur */
+(function(){var JOUR=864e5;
+function voir(){try{
+var o=document.getElementById("rappel-copie"),sess=JSON.parse(sessionStorage.getItem("gn_sess")||"null");
+if(!sess||sess.role!=="admin"||document.querySelector("main.cnx")){if(o)o.remove();return;}
+if(o||document.querySelector('[aria-label="Ouverture"]'))return;
+if(!/"(nom|prenom)":"[^"]/.test(localStorage.getItem("gn_v10")||""))return;
+var n=Date.now(),copie=+localStorage.getItem("gn_copie")||+localStorage.getItem("gn_copie_debut");
+if(!copie){localStorage.setItem("gn_copie_debut",n);return;}
+if(n-copie<7*JOUR||n<+localStorage.getItem("gn_copie_plus"))return;
+var d=document.createElement("div");d.id="rappel-copie";d.className="np";d.setAttribute("role","status");
+d.style.cssText="position:fixed;left:8px;right:8px;bottom:64px;max-width:460px;margin:auto;z-index:8000;background:#fff8dc;color:#1a1a1a;border:2px solid #b08020;border-radius:10px;padding:10px 12px;font:14px/1.4 Arial,sans-serif";
+d.innerHTML='<b>💾 Faites la copie de sauvegarde de la semaine.</b><br>Bouton 🖨️, « 📦 Exporter tout / Importer », « ⬇️ Créer le dossier (.zip) », puis envoyez-la hors de l’appareil.<br><button type="button" style="margin-top:8px;padding:8px 16px;border:0;border-radius:7px;background:#1a3a2a;color:#fff;font-weight:700">Plus tard</button>';
+d.querySelector("button").onclick=function(){localStorage.setItem("gn_copie_plus",Date.now()+JOUR);d.remove();};
+document.body.appendChild(d);}catch(e){}}
+setInterval(function(){var o=document.getElementById("rappel-copie");
+if(o&&+localStorage.getItem("gn_copie")>Date.now()-JOUR)o.remove();voir();},3000);})();
 </script>
 </body>
 </html>
