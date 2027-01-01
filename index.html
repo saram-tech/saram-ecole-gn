@@ -245,6 +245,8 @@ body:has(.cnx[data-m="p"]) #lic-flot::before{content:"🔑";font-size:15px;}
 </div><form method="dialog"><button>Fermer</button></form></dialog>
 <dialog class="gd" id="guide-gn" aria-labelledby="guide-t"><div>
 <h2 id="guide-t">Guide d’utilisation</h2>
+<details id="apropos-gn"><summary style="cursor:pointer;font-weight:700;padding:8px 0">ℹ️ À propos de l’application</summary>
+<ul><li><b>Saram École GN</b> : notes, élèves et documents scolaires.</li><li>Version gratuite, numéro 2.61.69 du 01/01/2027.</li><li>Contact : <a href="mailto:bahousmane611@gmail.com">bahousmane611@gmail.com</a>, WhatsApp +224 622 31 46 95.</li><li>Gardez régulièrement une copie de sauvegarde (💾) hors de l’appareil.</li></ul></details>
 <h3>1. Se connecter</h3><ul><li>Choisissez « Administrateur » ou « Visiteur », tapez le mot de passe, puis « Se connecter ».</li><li>En cas d’oubli, touchez « Mot de passe oublié ? » : le code est fourni par l’administrateur.</li></ul>
 <h3>2. Préparer l’école (administrateur)</h3><ol><li>Menu, puis « ⚙️ En-tête » : renseignez les informations qui figurent sur les documents.</li><li>Menu, puis « 🏫 Classes » : ajoutez vos classes.</li><li>Onglet « Inscription » : inscrivez les élèves ou importez une liste.</li></ol>
 <h3>3. Travailler au quotidien</h3><ul><li><b>Saisie</b> : entrez les notes, ou importez-les.</li><li><b>Résultats</b> : consultez les résultats du trimestre.</li><li>Sous « Plus » : <b>Fin d’An.</b>, <b>Par matière</b> et <b>Âges</b>.</li></ul>
@@ -674,8 +676,8 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.64";
-var APP_BUILD = "31/12/2026";
+var APP_VERSION = "2.61.69";
+var APP_BUILD = "01/01/2027";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
   var x = String(a).split(".").map(Number),
@@ -9824,7 +9826,7 @@ function Login(_ref118) {
       h("div", null, h("b", null, "9 régions et Conakry"),
         h("div", null, "Conakry (zone spéciale)"),
         h("ol", { className: "cnx-regions" }, ["Boké", "Kindia", "Mamou", "Labé", "Faranah", "Kankan", "Siguiri", "N’Zérékoré", "Beyla"].map(function (n) { return h("li", { key: n }, n); })))),
-    h("section",{className:"cnx-pref"},h("b",null,"Les 44 préfectures par région"),h("div",null,h("strong",null,"Boké : "),"Boffa, Boké, Fria, Gaoual, Kamsar, Koundara"),h("div",null,h("strong",null,"Kindia : "),"Coyah, Dubréka, Forécariah, Kindia, Télimélé"),h("div",null,h("strong",null,"Mamou : "),"Dalaba, Mamou, Pita, Timbo"),h("div",null,h("strong",null,"Labé : "),"Koubia, Labé, Lélouma, Mali, Tougué"),h("div",null,h("strong",null,"Faranah : "),"Dabola, Dinguiraye, Faranah, Kissidougou"),h("div",null,h("strong",null,"Kankan : "),"Dialakoro, Kankan, Kérouané, Kouroussa, Mandiana, Sabadou-Baranama, Tokounou"),h("div",null,h("strong",null,"Siguiri : "),"Doko, Kintinian, Siguiri, Siguirini"),h("div",null,h("strong",null,"N’Zérékoré : "),"Guéckédou, Lola, Macenta, N’Zérékoré, Yomou"),h("div",null,h("strong",null,"Beyla : "),"Beyla, Karala, Kouankan, Sinko")),
+    h("section",{className:"cnx-pref"},h("b",null,"Les 44 préfectures par région"),h("div",null,h("strong",null,"Boké : "),"Boffa, Boké, Fria, Gaoual, Kamsar, Koundara"),h("div",null,h("strong",null,"Kindia : "),"Coyah, Dubréka, Forécariah, Kindia, Télimélé"),h("div",null,h("strong",null,"Mamou : "),"Dalaba, Mamou, Pita, Timbo"),h("div",null,h("strong",null,"Labé : "),"Koubia, Labé, Lélouma, Mali, Tougué"),h("div",null,h("strong",null,"Faranah : "),"Dabola, Dinguiraye, Faranah, Kissidougou"),h("div",null,h("strong",null,"Kankan : "),"Dialakoro, Kankan, Kérouané, Kouroussa, Mandiana, Sabadou-Baranama, Tokounou"),h("div",null,h("strong",null,"Siguiri : "),"Doko, Kintinian, Siguiri, Siguirini"),h("div",null,h("strong",null,"N’Zérékoré : "),"Guéckédou, Lola, Macenta, N’Zérékoré, Yomou"),h("div",null,h("strong",null,"Beyla : "),"Beyla, Karala, Kouankan, Sinko"),h("b",{style:{color:"#a4161a",fontWeight:900,textDecoration:"underline",textDecorationColor:"#a4161a"}},"Les 13 communes de Conakry"),h("div",null,"Kaloum, Dixinn, Matam, Ratoma, Matoto, Gbessia, Tombolia, Lambanyi, Sonfonia, Kagbélen, Sanoyah, Manéah, Kassa")),
     h("div", { className: "cnx-photo" }, h("img", { src: CNX_PHOTO, alt: "Élèves rassemblés autour du drapeau guinéen" }), h("a", { className: "cnx-mail", href: "mailto:bahousmane611@gmail.com" }, "bahousmane611@gmail.com")));
 }
 
@@ -13613,7 +13615,7 @@ oPW("<div class='unepage'>"+bHdr(E)+bTit(o==="reg"?"RÈGLEMENT INTÉRIEUR DE LA 
 (function(){var prev="",attente=0;
 function f(){attente=0;var c=document.querySelector("main.cnx");if(!c){prev="";return;}
 var W=document.documentElement.clientWidth,H=window.innerHeight;if(!W||!H)return;
-if(W>H&&H<=600&&matchMedia("(pointer:coarse)").matches){c.dataset.m="t";prev="";return;} /* téléphone en paysage : réglé par le script suivant */
+if(W>H&&H<=600){c.dataset.m="t";prev="";return;} /* téléphone en paysage : réglé par le script suivant */
 var a=document.activeElement,saisie=a&&c.contains(a)&&/^(INPUT|SELECT)$/.test(a.tagName);
 var m,s;
 if(saisie&&c.dataset.w==W){m=c.dataset.m;s=+c.dataset.s;} /* clavier ouvert : on garde l'échelle */
@@ -13635,7 +13637,7 @@ new MutationObserver(plus).observe(document.documentElement,{childList:true,subt
 <script>
 /* Téléphone en paysage : toute la page de connexion tient sur un seul écran */
 (function(){
-var css=".cnx.tel{display:grid!important;grid-template-columns:minmax(0,1.15fr) 360px minmax(0,1fr)!important;grid-template-rows:auto auto 1fr!important;gap:8px 14px!important;padding:14px!important;align-content:start!important;overflow:hidden auto!important}"
+var css=".cnx.tel{display:grid!important;grid-template-columns:minmax(0,1.15fr) 360px minmax(0,1fr)!important;grid-template-rows:auto auto 1fr!important;gap:8px 14px!important;padding:22px!important;align-content:start!important;overflow:hidden auto!important}"
 +".cnx.tel>*{position:static!important;margin:0!important;min-width:0;order:0!important;zoom:1!important}"
 +".cnx.tel>.cnx-rep{grid-area:1/1!important;display:block!important;justify-self:center}"
 +".cnx.tel>.cnx-carte-g{grid-area:2/1!important;display:block!important;width:100%!important;height:270px!important;min-height:0!important;max-width:none!important;object-fit:contain;justify-self:center}"
@@ -13650,7 +13652,7 @@ var cle="";
 function ajuster(){
   var c=document.querySelector(".cnx");if(!c){cle="";return}
   var a=document.activeElement;if(a&&a.tagName==="INPUT"&&c.classList.contains("tel"))return;
-  var w=innerWidth,h=innerHeight,tel=matchMedia("(pointer:coarse)").matches&&w>h&&h<=600;
+  var w=innerWidth,h=innerHeight,tel=w>h&&h<=600;
   if(!tel){if(c.classList.contains("tel")){c.classList.remove("tel");c.style.width=c.style.height=c.style.transform="";cle=""}return}
   var k0=w+"x"+h+":"+c.textContent.length;
   if(k0===cle&&c.classList.contains("tel"))return;cle=k0;
@@ -13671,6 +13673,29 @@ st.textContent=".cnx[data-m=p]{padding-bottom:calc(84px + env(safe-area-inset-bo
 document.head.appendChild(st);
 document.addEventListener("scroll",function(e){var c=e.target;if(c&&c.classList&&c.classList.contains("cnx"))document.body.classList.toggle("cnx-defile",c.scrollTop>20);},true);
 })();
+</script>
+<script>/* Mise à jour forcée : dès qu'il y a internet, la nouvelle version est téléchargée puis appliquée */
+(function(){if(!/^https?:/.test(location.protocol)||!("caches" in window))return;
+var CACHE="gn-notes-1",base=location.href.split(/[?#]/)[0],prete="",encours=false;
+function plus(a,b){a=a.split(".");b=b.split(".");for(var i=0;i<3;i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0;}return false;}
+function appliquer(){if(!prete)return;
+if(!document.querySelector("main.cnx")){bandeau("Mise à jour "+prete+" prête : elle s’applique à la déconnexion ou à la prochaine ouverture.");return;}
+var a=document.activeElement;if(a&&a.tagName==="INPUT"&&a.value&&a.type!=="password")return;
+try{if(sessionStorage.getItem("gnc_maj")===prete)return;sessionStorage.setItem("gnc_maj",prete);}catch(e){return;}
+location.reload();}
+function bandeau(t){if(document.getElementById("maj-gn"))return;var d=document.createElement("div");d.id="maj-gn";d.setAttribute("role","status");d.textContent=t+" ✕";
+d.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:9999;background:#1a3a2a;color:#fff;font:700 13px Arial,sans-serif;padding:8px 12px;border-radius:8px;text-align:center";
+d.onclick=function(){d.style.display="none";};document.body.appendChild(d);}
+function chercher(){if(encours||!navigator.onLine)return;encours=true;
+if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update().catch(function(){});});
+fetch(base+"?_v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;var copie=r.clone();
+return r.text().then(function(t){var m=t.match(/APP_VERSION\s*=\s*"(\d[^"]*)"/);
+if(!m||!plus(m[1],APP_VERSION)||t.indexOf("</html>")<0)return;
+return caches.open(CACHE).then(function(c){return c.put(new URL("./index.html",base).href,copie);}).then(function(){prete=m[1];appliquer();});});})
+.catch(function(){}).then(function(){encours=false;});}
+addEventListener("load",chercher);addEventListener("online",chercher);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)chercher();});
+setInterval(chercher,15*60000);setInterval(appliquer,5000);})();
 </script>
 </body>
 </html>
