@@ -236,6 +236,44 @@ body:has(.cnx[data-m="p"]) #lic-flot::before{content:"🔑";font-size:15px;}
 </style>
 <style>/* Glisser le doigt vers le bas ne recharge plus la page */
 html,body{overscroll-behavior-y:none}</style>
+<style>
+.ent{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ent-g{margin:0;min-width:0;padding:6px 10px 10px;border:1px solid #c9a94f;border-radius:8px;background:#fff}
+.ent-g legend{padding:0 6px;font-size:13px;font-weight:700;color:#1f3d2b}
+.ent-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-items:end}
+.ent-f{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ent-adm,.ent-eco,.ent-doc,.ent-sig{grid-column:span 2}
+.ent-adm .ent-c{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ent-doc .ent-c{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ent-doc .ent-f:last-child{grid-column:1/-1}
+.ent-titre{grid-column:1/-1;border-top:2px solid #c9a94f;padding-top:8px;font-size:14px;font-weight:700;color:#1f3d2b}
+@media (max-width:800px){.ent-adm,.ent-eco,.ent-doc,.ent-sig{grid-column:1/-1}.ent-sig .ent-c{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+/* Barre et menus : style professionnel */
+.nav .tb,.nav .ab{font-size:12px;font-weight:600;border-radius:8px;border:1px solid rgba(255,255,255,.16);display:inline-flex;align-items:center;justify-content:center;gap:5px;box-shadow:none}
+.nav .tb.off,.nav .nvi .ab:not([data-nom="Enregistrer"]):not([data-nom="À vérifier"]),.nav .grp>summary{background:rgba(255,255,255,.09)!important;color:#f4f1e8!important}
+.nav .tb.on,.nav .grp>summary[style*="rgb(138, 106, 32)"]{background:#f5c842!important;color:#1a1208!important;border-color:#f5c842}
+.nav .nvi .ab[aria-label="Imprimer / Exporter"]{background:#2f7d57!important;border-color:#47996f}
+.nav .grp[open]>summary{border-color:#f5c842}
+.nav .grp .chevron{opacity:.6}
+.nav.nav.nav .grpc .masque{display:inline}
+.nav .nvi .grpc{background:#fff;border:1px solid #d5ddd7;border-radius:12px;box-shadow:0 12px 32px rgba(10,30,20,.28);padding:6px;gap:2px;min-width:230px}
+.nav.nav.nav .nvi .grpc>button.tb,.nav.nav.nav .nvi .grpc>button.ab{justify-content:flex-start;text-align:left;min-height:42px!important;padding:8px 12px;font-size:13px;background:transparent!important;color:#1c2b22!important;border:0}
+.nav.nav.nav .nvi .grpc>button:hover{background:#eef3ef!important}
+.nav.nav.nav .nvi .grpc>button.tb.on{background:#fdf0bf!important}
+.nav.nav.nav .nvi .grpc>button[data-nom="Réinitialiser la classe"]{color:#a52a1a!important;border-top:1px solid #e2e6e3;border-radius:0}
+.nav.nav.nav .nvi .grpc>button[data-nom="Se déconnecter"]{border-top:1px solid #e2e6e3;border-radius:0}
+</style>
+<style>
+/* Catégories dans les menus et les fenêtres */
+.nav .grpc .men-t{font-size:12px;font-weight:700;color:#8a6420;padding:8px 12px 2px;border-top:1px solid #e2d3a4}
+.nav .grpc .c1{order:1}.nav .grpc .c2{order:2}.nav .grpc .c3{order:3}.nav .grpc .c4{order:4}
+.nav .grpc>.men-t{flex:0 0 auto}
+.nav.nav.nav .nvi .grpc>button[data-nom]{border-top:0}
+.mo .ent-g{margin:0 0 10px;border:1px solid #c9a94f;border-radius:8px;background:#fff;padding:6px 10px 10px;min-width:0}
+.mo .ent-lg{font-size:13px;font-weight:700;color:#1f3d2b;margin-bottom:6px}
+</style>
 </head>
 <body>
 <style>.gd{width:min(640px,94vw);max-height:88vh;padding:0;border:3px solid #b08020;border-radius:12px;background:#f4ead0;color:#10291f;font:16px/1.5 Arial,sans-serif}.gd::backdrop{background:rgba(0,0,0,.6)}.gd>div{padding:0 18px 16px}.gd h2{margin:14px 0;font-size:21px;color:#0b3a30}.gd h3{margin:14px 0 4px;font-size:17px;color:#0b3a30}.gd ul,.gd ol{margin:0;padding-left:20px}.gd form{position:sticky;bottom:0;background:#f4ead0;padding:10px 18px;margin:0}.gd button{width:100%;height:42px;border:0;border-radius:8px;background:#0b3a30;color:#ffe135;font-size:16px;font-weight:800}</style>
@@ -248,7 +286,7 @@ html,body{overscroll-behavior-y:none}</style>
 <dialog class="gd" id="guide-gn" aria-labelledby="guide-t"><div>
 <h2 id="guide-t">Guide d’utilisation</h2>
 <details id="apropos-gn"><summary style="cursor:pointer;font-weight:700;padding:8px 0">ℹ️ À propos de l’application</summary>
-<ul><li><b>Saram École GN</b> : notes, élèves et documents scolaires.</li><li>Version gratuite, numéro 2.61.80 du 01/01/2027.</li><li>Contact : <a href="mailto:bahousmane611@gmail.com">bahousmane611@gmail.com</a>, WhatsApp +224 622 31 46 95.</li><li>Gardez chaque semaine une copie de sauvegarde hors de l’appareil : bouton 🖨️, « 📦 Exporter tout / Importer ».</li></ul></details>
+<ul><li><b>Saram École GN</b> : notes, élèves et documents scolaires.</li><li>Version gratuite, numéro 2.61.84 du 01/01/2027.</li><li>Contact : <a href="mailto:bahousmane611@gmail.com">bahousmane611@gmail.com</a>, WhatsApp +224 622 31 46 95.</li><li>Gardez chaque semaine une copie de sauvegarde hors de l’appareil : bouton 🖨️, « 📦 Exporter tout / Importer ».</li></ul></details>
 <h3>1. Se connecter</h3><ul><li>Choisissez « Administrateur » ou « Visiteur », tapez le mot de passe, puis « Se connecter ».</li><li>En cas d’oubli, touchez « Mot de passe oublié ? » : le code est fourni par l’administrateur.</li></ul>
 <h3>2. Préparer l’école (administrateur)</h3><ol><li>Menu, puis « ⚙️ En-tête » : renseignez les informations qui figurent sur les documents.</li><li>Menu, puis « 🏫 Classes » : ajoutez vos classes.</li><li>Onglet « Inscription » : inscrivez les élèves ou importez une liste.</li></ol>
 <h3>3. Travailler au quotidien</h3><ul><li><b>Saisie</b> : entrez les notes, ou importez-les.</li><li><b>Résultats</b> : consultez les résultats du trimestre.</li><li>Sous « Plus » : <b>Fin d’An.</b>, <b>Par matière</b> et <b>Âges</b>.</li></ul>
@@ -678,7 +716,7 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.80";
+var APP_VERSION = "2.61.84";
 var APP_BUILD = "01/01/2027";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -3134,7 +3172,7 @@ function bHdr(h) {
     return x ? esc(x) : "…………………";
   };
   var td = 'style="border:none;height:auto;padding:0 4px;vertical-align:top;';
-  return "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;border:1px dotted #000;border-bottom:none;font-size:8.5pt;line-height:1.2;color:#000\"><tr><td ".concat(td, "width:38%;text-align:left\"><u>").concat(esc(h.mepu || "MEPU-A"), "</u><br><span style=\"white-space:nowrap\">IRE : ").concat(v(h.ire), "</span><br><span style=\"white-space:nowrap\">DPE : ").concat(v((_h$dpe = h.dpe) !== null && _h$dpe !== void 0 ? _h$dpe : h.ire), "</span><br>DSE : ").concat(v(h.dsee), "<br>EP : ").concat(v(h.ep), "<br><b>CLASSE : ").concat(v(h.vierge ? "" : h.classe), "</b></td><td ").concat(td, "width:20%;text-align:center\"><img src=\"").concat(LOGO_A, "\" width=\"48\" style=\"width:48px\"></td><td ").concat(td, "width:42%;text-align:center\"><span style=\"white-space:nowrap\">RÉPUBLIQUE DE <img src=\"").concat(LOGO_G, "\" alt=\"Guinée\" height=\"24\" style=\"height:24px;vertical-align:baseline\"></span><br><i>").concat(DV, "</i></td></tr></table>");
+  return "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;border:1px dotted #000;border-bottom:none;font-size:8.5pt;line-height:1.2;color:#000\"><tr><td ".concat(td, "width:38%;text-align:left\"><u>").concat(esc(ministere(h.mepu) || "MENA-ETFP"), "</u><br><span style=\"white-space:nowrap\">IRE : ").concat(v(h.ire), "</span><br><span style=\"white-space:nowrap\">DPE : ").concat(v((_h$dpe = h.dpe) !== null && _h$dpe !== void 0 ? _h$dpe : h.ire), "</span><br>DSE : ").concat(v(h.dsee), "<br>EP : ").concat(v(h.ep), "<br><b>CLASSE : ").concat(v(h.vierge ? "" : h.classe), "</b></td><td ").concat(td, "width:20%;text-align:center\"><img src=\"").concat(LOGO_A, "\" width=\"48\" style=\"width:48px\"></td><td ").concat(td, "width:42%;text-align:center\"><span style=\"white-space:nowrap\">RÉPUBLIQUE DE <img src=\"").concat(LOGO_G, "\" alt=\"Guinée\" height=\"24\" style=\"height:24px;vertical-align:baseline\"></span><br><i>").concat(DV, "</i></td></tr></table>");
 }
 function bTit(t, an) {
   return "<div style=\"border:1px dotted #000;border-top:none;text-align:center;padding:0 2px 2px;margin-bottom:4px;font-size:10pt;line-height:1.2;color:#000\"><div>".concat(t, "</div><div>ANNÉE - SCOLAIRE : ").concat(esc(an), "</div>").concat(!/^RÉSULTATS/.test(t) ? "" : '<div style="font-style:italic;text-decoration:underline">Classement par ordre de mérite</div>', "</div>");
@@ -3471,7 +3509,7 @@ function pSynth(_ref20) {
 function expXls(ranked, header, tri, mat) {
   var tab = "\t",
     nl = "\n";
-  var s = "".concat(header.mepu).concat(tab, "IRE: ").concat(header.ire).concat(tab, "DSEE: ").concat(header.dsee).concat(tab).concat(tab, "RÉPUBLIQUE DE GUINÉE").concat(tab).concat(DV).concat(nl, "EP: ").concat(header.ep).concat(tab, "CLASSE: ").concat(header.classe).concat(nl, "RÉSULTATS DU ").concat(tri.toUpperCase(), " TRIMESTRE").concat(nl, "ANNÉE: ").concat(header.annee).concat(nl).concat(nl);
+  var s = "".concat(ministere(header.mepu)).concat(tab, "IRE: ").concat(header.ire).concat(tab, "DSEE: ").concat(header.dsee).concat(tab).concat(tab, "RÉPUBLIQUE DE GUINÉE").concat(tab).concat(DV).concat(nl, "EP: ").concat(header.ep).concat(tab, "CLASSE: ").concat(header.classe).concat(nl, "RÉSULTATS DU ").concat(tri.toUpperCase(), " TRIMESTRE").concat(nl, "ANNÉE: ").concat(header.annee).concat(nl).concat(nl);
   s += ["N°", "Rang", "Matricule", "Prénoms", "NOM", "Sexe"].concat(_toConsumableArray(mat), ["Total", "Moy T1", "Moy T2", "Moy T3", "Tot Moy", "Moy Ann", "Admis", "Observation"]).join(tab) + nl;
   ranked.forEach(function (e, i) {
     var _e$c$tri6, _e$c$tri$total, _e$c$tri7, _e$c$1er, _e$c$2ème, _e$c$3ème;
@@ -3513,10 +3551,14 @@ function anneeSco() {
     a = d.getFullYear() - (d.getMonth() < 8 ? 1 : 0);
   return "".concat(a, " - ").concat(a + 1);
 }
+// Ancien sigle enregistré : affiché et imprimé avec le nouveau
+function ministere(v) {
+  return /^\s*MEPU(-A)?\s*$/i.test(v || "") ? "MENA-ETFP" : v;
+}
 var mHdr = function mHdr() {
   var cl = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "1ère Année A";
   return {
-    mepu: "MEPU-A",
+    mepu: "MENA-ETFP",
     ire: "Mamou",
     dpe: "Mamou",
     dsee: "Boulliwel",
@@ -8378,13 +8420,7 @@ function PDlg(_ref106) {
     }, c);
   }), /*#__PURE__*/React.createElement("option", {
     value: "*"
-  }, "Toutes les classes (téléchargement)")), React.createElement("button",{type:"button",className:"ab",onClick:onClose,style:{flex:"0 0 auto",marginLeft:"auto",height:30,minHeight:0,padding:"0 12px",background:"#eee",color:"#111",border:"1px solid #bbb"}},"Annuler")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginBottom: 12
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: cL
-  }, "TYPE DE FICHE"), /*#__PURE__*/React.createElement("div", {
+  }, "Toutes les classes (téléchargement)")), React.createElement("button",{type:"button",className:"ab",onClick:onClose,style:{flex:"0 0 auto",marginLeft:"auto",height:30,minHeight:0,padding:"0 12px",background:"#eee",color:"#111",border:"1px solid #bbb"}},"Annuler")), /*#__PURE__*/React.createElement("div", { className: "ent-g" }, React.createElement("div", { className: "ent-lg" }, "Type de fiche")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexDirection: "column",
@@ -8469,14 +8505,7 @@ function PDlg(_ref106) {
   }, "✏️ Modifier le contenu"), type === "resultats" && tri !== TR[2] && /*#__PURE__*/React.createElement(ChoixMat, {
     avecMat: avecMat,
     setAvecMat: setAvecMat
-  }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 14,
-      flexWrap: "wrap",
-      marginBottom: 12
-    }
-  }, /*#__PURE__*/React.createElement("label", {
+  }), /*#__PURE__*/React.createElement("div", { className: "ent-g", style: { display: "flex", gap: 14, flexWrap: "wrap" } }, React.createElement("div", { className: "ent-lg", style: { width: "100%" } }, "Options"), /*#__PURE__*/React.createElement("label", {
     style: {
       display: "flex",
       alignItems: "center",
@@ -8505,14 +8534,7 @@ function PDlg(_ref106) {
     onChange: function onChange(e) {
       return setInterl(e.target.checked);
     }
-  }), "Interlignes (écriture manuelle)")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 10,
-      flexWrap: "wrap",
-      marginBottom: 12
-    }
-  }, /*#__PURE__*/React.createElement("label", {
+  }), "Interlignes (écriture manuelle)")), /*#__PURE__*/React.createElement("div", { className: "ent-g", style: { display: "flex", gap: 10, flexWrap: "wrap" } }, React.createElement("div", { className: "ent-lg", style: { width: "100%" } }, "Mise en forme"), /*#__PURE__*/React.createElement("label", {
     style: {
       display: "flex",
       flexDirection: "column",
@@ -9232,7 +9254,7 @@ function ClsDlg(_ref115) {
       color: "#1a3a2a"
     }
   }, "🏫 Gestion des classes"), /*#__PURE__*/React.createElement("div", {
-    style: {
+    className: "ent-g", style: {
       background: "#f0f8f0",
       borderRadius: 8,
       padding: "12px",
@@ -9368,7 +9390,7 @@ function ClsDlg(_ref115) {
       fontSize: 11,
       color: "#555"
     }
-  }, "Aperçu : ", /*#__PURE__*/React.createElement("b", null, "".concat(bn, " ").concat(sf).trim()))), /*#__PURE__*/React.createElement("div", {
+  }, "Aperçu : ", /*#__PURE__*/React.createElement("b", null, "".concat(bn, " ").concat(sf).trim()))), React.createElement("div", { className: "ent-g" }, /*#__PURE__*/React.createElement("div", {
     style: {
       fontWeight: 700,
       fontSize: 12,
@@ -9416,7 +9438,7 @@ function ClsDlg(_ref115) {
         fontSize: 11
       }
     }, "Supprimer"));
-  })), sup && /*#__PURE__*/React.createElement(SupClasse, {
+  }))), sup && /*#__PURE__*/React.createElement(SupClasse, {
     nom: sup,
     mdp: mdp,
     onOk: function onOk() {
@@ -9808,7 +9830,7 @@ function Login(_ref118) {
         h("button", { type: "button", className: "cnx-lien", onClick: function () { setRm(true); } }, "Mot de passe oublié ?"),
         f.err && h("div", { className: "cnx-msg cnx-err", role: "alert" }, f.err),
         h("button", { type: "submit", className: "cnx-ok" }, "Se connecter"),
-        h("button", { type: "button", className: "cnx-non", style: { marginTop: 8 }, onClick: function () { document.getElementById("guide-gn").showModal(); } }, "GUIDE"), React.createElement("button", { type: "button", className: "cnx-non", style: { marginTop: 8 }, onClick: function () { document.getElementById("dec-gn").showModal(); } }, "DÉCOUVRIR LA GUINÉE")
+        h("button", { type: "button", className: "cnx-non", style: { marginTop: 8 }, onClick: function () { document.getElementById("guide-gn").showModal(); } }, "📖 Guide"), React.createElement("button", { type: "button", className: "cnx-non", style: { marginTop: 8 }, onClick: function () { document.getElementById("dec-gn").showModal(); } }, "🌍 Découvrir la Guinée")
       ) : h("form", { onSubmit: envoi(dR), autoComplete: "on" },
         h("h2", null, "Réinitialiser le mot de passe"),
         champ("Utilisateur", h("select", { value: rf.user, onChange: maj(setRf, "user") }, h("option", { value: "" }, "-- Choisir --"), roles)),
@@ -12953,7 +12975,7 @@ function App() {
       titre: actif ? actif.l : "Plus",
       fermer: true,
       fond: actif ? "#8a6a20" : "#555"
-    }, autres.map(bouton)), /*#__PURE__*/React.createElement("button", { type: "button", className: "ab", "aria-label": "Actualiser", title: "Actualiser l'application", onClick: function () { if (document.activeElement) document.activeElement.blur(); setTimeout(applyUpdate, 300); /* les saisies sont déjà enregistrées automatiquement */ }, style: { background: "#0b5a43", color: "#fff", minWidth: 34, justifyContent: "center" } }, "⟳", /*#__PURE__*/React.createElement("span", { className: "masque" }, " Actualiser")));
+    }, React.createElement("div", { key: "tp", className: "men-t " }, "Bilans et statistiques"), autres.map(bouton)), /*#__PURE__*/React.createElement("button", { type: "button", className: "ab", "aria-label": "Actualiser", title: "Actualiser l'application", onClick: function () { if (document.activeElement) document.activeElement.blur(); setTimeout(applyUpdate, 300); /* les saisies sont déjà enregistrées automatiquement */ }, style: { background: "#0b5a43", color: "#fff", minWidth: 34, justifyContent: "center" } }, "⟳", /*#__PURE__*/React.createElement("span", { className: "masque" }, " Actualiser")));
   }(), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
@@ -13004,8 +13026,8 @@ function App() {
     }, " Menu")),
     fermer: true,
     fond: "#555"
-  }, isA && /*#__PURE__*/React.createElement("button", {
-    className: "ab",
+  }, isA && React.createElement("div", { key: "t1", className: "men-t c1" }, "École et classes"), React.createElement("div", { key: "t2", className: "men-t c2" }, "Mon compte"), React.createElement("div", { key: "t3", className: "men-t c3" }, "Application et aide"), isA && React.createElement("div", { key: "t4", className: "men-t c4" }, "Zone sensible"), isA && /*#__PURE__*/React.createElement("button", {
+    className: "ab c1",
     onClick: function onClick() {
       setShowCfg(function (v) {
         return !v;
@@ -13019,7 +13041,7 @@ function App() {
       color: "#fff"
     }
   }, "⚙️ En-tête"), isA && /*#__PURE__*/React.createElement("button", {
-    className: "ab",
+    className: "ab c1",
     "aria-label": "Gérer les classes",
     "data-nom": "Gérer les classes",
     onClick: function onClick() {
@@ -13029,15 +13051,15 @@ function App() {
       background: "#3a5a8a",
       color: "#fff"
     }
-  }, "🏫 Classes"), React.createElement("button", { type: "button", className: "ab", onClick: function () { document.getElementById("guide-gn").showModal(); } }, "GUIDE"), /*#__PURE__*/React.createElement("button", {
-    className: "ab",
+  }, "🏫 Classes"), React.createElement("button", { type: "button", className: "ab c3", onClick: function () { document.getElementById("guide-gn").showModal(); } }, "📖 Guide"), /*#__PURE__*/React.createElement("button", {
+    className: "ab c3",
     onClick: applyUpdate,
     style: {
       background: "#2d6a4f",
       color: "#fff"
     }
   }, "⟳ Actualiser l'application"), /*#__PURE__*/React.createElement("button", {
-    className: "ab",
+    className: "ab c2",
     "aria-label": "Changer le mot de passe",
     "data-nom": "Changer le mot de passe",
     onClick: function onClick() {
@@ -13047,8 +13069,8 @@ function App() {
       background: "#5a4a7a",
       color: "#fff"
     }
-  }, "🔑 Mot de passe"), /*#__PURE__*/React.createElement("button", { type: "button", className: "ab", onClick: function () { document.getElementById("dec-gn").showModal(); } }, "DÉCOUVRIR LA GUINÉE"), isA && /*#__PURE__*/React.createElement("button", {
-    className: "ab",
+  }, "🔑 Mot de passe"), /*#__PURE__*/React.createElement("button", { type: "button", className: "ab c3", onClick: function () { document.getElementById("dec-gn").showModal(); } }, "🌍 Découvrir la Guinée"), isA && /*#__PURE__*/React.createElement("button", {
+    className: "ab c4",
     "aria-label": "Réinitialiser la classe",
     "data-nom": "Réinitialiser la classe",
     onClick: function onClick() {
@@ -13059,7 +13081,7 @@ function App() {
       color: "#fff"
     }
   }, "🔄 Réinitialiser la classe"), React.createElement("button", {
-    className: "ab",
+    className: "ab c2",
     "aria-label": "Se déconnecter",
     "data-nom": "Se déconnecter",
     onClick: function onClick() {
@@ -13080,177 +13102,62 @@ function App() {
       maxWidth: 1400,
       margin: "0 auto"
     }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      flexWrap: "wrap",
-      gap: 7,
-      alignItems: "flex-end"
-    }
-  }, [{
-    k: "mepu",
-    l: "MEPU",
-    w: 130,
-    h: "Sigle du ministère"
-  }, {
-    k: "ire",
-    l: "IRE",
-    w: 130,
-    h: "Nom de l'IRE"
-  }, {
-    k: "dpe",
-    l: "DPE",
-    w: 130,
-    h: "Nom de la DPE"
-  }, {
-    k: "dsee",
-    l: "DSE",
-    w: 130,
-    h: "Nom de la DSEE"
-  }, {
-    k: "ep",
-    l: "E.P.",
-    w: 150,
-    h: "Nom de l'école"
-  }, {
-    k: "annee",
-    l: "Année Scolaire",
-    w: 105,
-    h: "Automatique"
-  }, {
-    k: "lieu",
-    l: "Lieu",
-    w: 130,
-    h: "Ville ou village"
-  }].map(function (_ref147) {
-    var k = _ref147.k,
-      l = _ref147.l,
-      w = _ref147.w,
-      h = _ref147.h;
-    return /*#__PURE__*/React.createElement("label", {
-      key: k,
-      style: {
-        display: "flex",
-        flexDirection: "column",
-        gap: 2
-      }
-    }, /*#__PURE__*/React.createElement("span", {
-      style: cL
-    }, l), /*#__PURE__*/React.createElement("input", {
-      placeholder: h,
-      value: header[k] || "",
-      readOnly: k === "annee",
-      title: k === "annee" ? "Année scolaire automatique" : undefined,
-      onChange: function onChange(e) {
-        return uH(k, e.target.value);
-      },
-      style: _objectSpread(_objectSpread({}, cI), {}, {
-        width: w
-      })
-    }));
-  }), /*#__PURE__*/React.createElement("label", {
-    style: {
-      display: "flex",
-      flexDirection: "column",
-      gap: 2
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: cL
-  }, "Appréciations"), /*#__PURE__*/React.createElement("select", {
-    value: header.obs === "abr" || header.obs === "vide" ? header.obs : "",
-    onChange: function onChange(e) {
-      return uH("obs", e.target.value);
-    },
-    style: _objectSpread(_objectSpread({}, cI), {}, {
-      width: 190
-    })
-  }, /*#__PURE__*/React.createElement("option", {
-    value: ""
-  }, "En entier (Très bien)"), /*#__PURE__*/React.createElement("option", {
-    value: "abr"
-  }, "Abrégées (TB)"), /*#__PURE__*/React.createElement("option", {
-    value: "vide"
-  }, "Aucune (colonne vide)"))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      flexDirection: "column",
-      gap: 2
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: cL
-  }, "DATE (auto)"), /*#__PURE__*/React.createElement("div", {
-    style: _objectSpread(_objectSpread({}, cI), {}, {
-      width: 95,
-      background: "#f0f8f0",
-      color: "#2d6a4f",
-      fontWeight: 700,
-      fontSize: 11,
-      display: "flex",
-      alignItems: "center"
-    })
-  }, toDay()))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 10,
-      flexWrap: "wrap",
-      marginTop: 7,
-      paddingTop: 7,
-      borderTop: "1px dashed #d4b86a",
-      alignItems: "flex-end"
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: _objectSpread(_objectSpread({}, cL), {}, {
-      alignSelf: "flex-end",
-      marginBottom: 3
-    })
-  }, "SIGNATAIRES :"), [["gauche", "Gauche (DSEE)"], ["centre", "Centre (Directeur)"], ["droite", "Droite (Chargé cours)"]].map(function (_ref148) {
-    var _sigs$pos, _sigs$pos2;
-    var _ref149 = _slicedToArray(_ref148, 2),
-      pos = _ref149[0],
-      lbl = _ref149[1];
-    return /*#__PURE__*/React.createElement("div", {
-      key: pos,
-      style: {
-        display: "flex",
-        gap: 5,
-        alignItems: "flex-end"
-      }
-    }, /*#__PURE__*/React.createElement("label", {
-      style: {
-        display: "flex",
-        flexDirection: "column",
-        gap: 2
-      }
-    }, /*#__PURE__*/React.createElement("span", {
-      style: cL
-    }, lbl, " — Titre"), /*#__PURE__*/React.createElement("input", {
-      placeholder: "Titre sous la signature",
-      value: ((_sigs$pos = sigs[pos]) === null || _sigs$pos === void 0 ? void 0 : _sigs$pos.titre) || "",
-      onChange: function onChange(e) {
-        return uSig(pos, "titre", e.target.value);
-      },
-      style: _objectSpread(_objectSpread({}, cI), {}, {
-        width: 150
-      })
-    })), /*#__PURE__*/React.createElement("label", {
-      style: {
-        display: "flex",
-        flexDirection: "column",
-        gap: 2
-      }
-    }, /*#__PURE__*/React.createElement("span", {
-      style: cL
-    }, "Nom"), /*#__PURE__*/React.createElement("input", {
-      value: ((_sigs$pos2 = sigs[pos]) === null || _sigs$pos2 === void 0 ? void 0 : _sigs$pos2.nom) || "",
-      onChange: function onChange(e) {
-        return uSig(pos, "nom", e.target.value);
-      },
-      placeholder: pos === "gauche" ? "Nom du DSEE" : pos === "centre" ? "Nom du directeur" : "Nom du maître",
-      style: _objectSpread(_objectSpread({}, cI), {}, {
-        width: 150
-      })
-    })));
-  })))), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/(function () {
+    var e = React.createElement;
+    var plein = _objectSpread(_objectSpread({}, cI), {}, { width: "100%", boxSizing: "border-box" });
+    var bloc = function (key, lbl, ctl) {
+      return e("label", { key: key, className: "ent-f" }, e("span", { style: cL }, lbl), ctl);
+    };
+    var champ = function (k, l, h) {
+      return bloc(k, l, e("input", {
+        placeholder: h,
+        value: (k === "mepu" ? ministere(header[k]) : header[k]) || "",
+        readOnly: k === "annee",
+        title: k === "annee" ? "Année scolaire automatique" : undefined,
+        onChange: function (ev) { return uH(k, ev.target.value); },
+        style: plein
+      }));
+    };
+    var groupe = function (cls, titre, enfants) {
+      return e("fieldset", { key: cls, className: "ent-g " + cls }, e("legend", null, titre), e("div", { className: "ent-c" }, enfants));
+    };
+    var signataire = function (pos, titre, aide) {
+      var s = sigs[pos] || {};
+      return groupe("ent-sig ent-" + pos, titre, [["titre", "Titre affiché", "Titre sous la signature"], ["nom", "Nom", aide]].map(function (c) {
+        return bloc(c[0], c[1], e("input", {
+          value: s[c[0]] || "",
+          placeholder: c[2],
+          onChange: function (ev) { return uSig(pos, c[0], ev.target.value); },
+          style: plein
+        }));
+      }));
+    };
+    return e("div", { className: "ent" },
+      groupe("ent-adm", "Administration", [
+        champ("mepu", "Ministère", "Sigle du ministère"),
+        champ("ire", "IRE", "Nom de l'IRE"),
+        champ("dpe", "DPE", "Nom de la DPE"),
+        champ("dsee", "DSE", "Nom de la DSEE")
+      ]),
+      groupe("ent-eco", "École", [
+        champ("ep", "E.P.", "Nom de l'école"),
+        champ("lieu", "Lieu", "Ville ou village")
+      ]),
+      groupe("ent-doc", "Année et documents", [
+        champ("annee", "Année scolaire", "Automatique"),
+        e("div", { key: "date", className: "ent-f" }, e("span", { style: cL }, "Date"),
+          e("div", { style: _objectSpread(_objectSpread({}, plein), {}, { minHeight: 26, background: "#f0f8f0", color: "#2d6a4f", fontWeight: 700, display: "flex", alignItems: "center" }) }, toDay())),
+        bloc("obs", "Appréciations", e("select", {
+          value: header.obs === "abr" || header.obs === "vide" ? header.obs : "",
+          onChange: function (ev) { return uH("obs", ev.target.value); },
+          style: plein
+        }, e("option", { value: "" }, "En entier (Très bien)"), e("option", { value: "abr" }, "Abrégées (TB)"), e("option", { value: "vide" }, "Aucune (colonne vide)")))
+      ]),
+      e("div", { className: "ent-titre" }, "Signatures"),
+      signataire("gauche", "DSEE", "Nom du DSEE"),
+      signataire("centre", "Directeur", "Nom du directeur"),
+      signataire("droite", "Chargé de classe", "Nom du maître"));
+  })())), /*#__PURE__*/React.createElement("div", {
     className: "ct"
   }, aTab === "saisie" && /*#__PURE__*/React.createElement(SaisieTab, {
     addMany: addMany,
