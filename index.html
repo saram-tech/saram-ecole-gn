@@ -234,6 +234,8 @@ body:has(.cnx) #lic-flot{left:auto!important;top:auto!important;right:6px!import
 body:has(.cnx[data-m="p"]) #lic-flot{left:6px!important;right:auto!important;top:6px!important;bottom:auto!important;width:30px;height:30px;padding:0!important;font-size:0!important;}
 body:has(.cnx[data-m="p"]) #lic-flot::before{content:"🔑";font-size:15px;}
 </style>
+<style>/* Glisser le doigt vers le bas ne recharge plus la page */
+html,body{overscroll-behavior-y:none}</style>
 </head>
 <body>
 <style>.gd{width:min(640px,94vw);max-height:88vh;padding:0;border:3px solid #b08020;border-radius:12px;background:#f4ead0;color:#10291f;font:16px/1.5 Arial,sans-serif}.gd::backdrop{background:rgba(0,0,0,.6)}.gd>div{padding:0 18px 16px}.gd h2{margin:14px 0;font-size:21px;color:#0b3a30}.gd h3{margin:14px 0 4px;font-size:17px;color:#0b3a30}.gd ul,.gd ol{margin:0;padding-left:20px}.gd form{position:sticky;bottom:0;background:#f4ead0;padding:10px 18px;margin:0}.gd button{width:100%;height:42px;border:0;border-radius:8px;background:#0b3a30;color:#ffe135;font-size:16px;font-weight:800}</style>
@@ -246,7 +248,7 @@ body:has(.cnx[data-m="p"]) #lic-flot::before{content:"🔑";font-size:15px;}
 <dialog class="gd" id="guide-gn" aria-labelledby="guide-t"><div>
 <h2 id="guide-t">Guide d’utilisation</h2>
 <details id="apropos-gn"><summary style="cursor:pointer;font-weight:700;padding:8px 0">ℹ️ À propos de l’application</summary>
-<ul><li><b>Saram École GN</b> : notes, élèves et documents scolaires.</li><li>Version gratuite, numéro 2.61.70 du 01/01/2027.</li><li>Contact : <a href="mailto:bahousmane611@gmail.com">bahousmane611@gmail.com</a>, WhatsApp +224 622 31 46 95.</li><li>Gardez régulièrement une copie de sauvegarde (💾) hors de l’appareil.</li></ul></details>
+<ul><li><b>Saram École GN</b> : notes, élèves et documents scolaires.</li><li>Version gratuite, numéro 2.61.73 du 01/01/2027.</li><li>Contact : <a href="mailto:bahousmane611@gmail.com">bahousmane611@gmail.com</a>, WhatsApp +224 622 31 46 95.</li><li>Gardez régulièrement une copie de sauvegarde (💾) hors de l’appareil.</li></ul></details>
 <h3>1. Se connecter</h3><ul><li>Choisissez « Administrateur » ou « Visiteur », tapez le mot de passe, puis « Se connecter ».</li><li>En cas d’oubli, touchez « Mot de passe oublié ? » : le code est fourni par l’administrateur.</li></ul>
 <h3>2. Préparer l’école (administrateur)</h3><ol><li>Menu, puis « ⚙️ En-tête » : renseignez les informations qui figurent sur les documents.</li><li>Menu, puis « 🏫 Classes » : ajoutez vos classes.</li><li>Onglet « Inscription » : inscrivez les élèves ou importez une liste.</li></ol>
 <h3>3. Travailler au quotidien</h3><ul><li><b>Saisie</b> : entrez les notes, ou importez-les.</li><li><b>Résultats</b> : consultez les résultats du trimestre.</li><li>Sous « Plus » : <b>Fin d’An.</b>, <b>Par matière</b> et <b>Âges</b>.</li></ul>
@@ -676,7 +678,7 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.70";
+var APP_VERSION = "2.61.73";
 var APP_BUILD = "01/01/2027";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -12934,7 +12936,7 @@ function App() {
       titre: actif ? actif.l : "Plus",
       fermer: true,
       fond: actif ? "#8a6a20" : "#555"
-    }, autres.map(bouton)));
+    }, autres.map(bouton)), /*#__PURE__*/React.createElement("button", { type: "button", className: "ab", "aria-label": "Actualiser", title: "Actualiser l'application", onClick: function () { if (confirm("Actualiser l’application ?\nEnregistrez d’abord vos saisies (💾).")) applyUpdate(); }, style: { background: "#0b5a43", color: "#fff", minWidth: 34, justifyContent: "center" } }, "⟳", /*#__PURE__*/React.createElement("span", { className: "masque" }, " Actualiser")));
   }(), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
