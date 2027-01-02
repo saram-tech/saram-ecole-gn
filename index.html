@@ -236,6 +236,112 @@ body:has(.cnx[data-m="p"]) #lic-flot::before{content:"🔑";font-size:15px;}
 </style>
 <style>/* Glisser le doigt vers le bas ne recharge plus la page */
 html,body{overscroll-behavior-y:none}</style>
+<style>
+.ent{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ent-g{margin:0;min-width:0;padding:6px 10px 10px;border:1px solid #c9a94f;border-radius:8px;background:#fff}
+.ent-g legend{padding:0 6px;font-size:13px;font-weight:700;color:#1f3d2b}
+.ent-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-items:end}
+.ent-f{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ent-adm,.ent-eco,.ent-doc,.ent-sig{grid-column:span 2}
+.ent-adm .ent-c{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ent-doc .ent-c{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ent-doc .ent-f:last-child{grid-column:1/-1}
+.ent-titre{grid-column:1/-1;border-top:2px solid #c9a94f;padding-top:8px;font-size:14px;font-weight:700;color:#1f3d2b}
+@media (max-width:800px){.ent-adm,.ent-eco,.ent-doc,.ent-sig{grid-column:1/-1}.ent-sig .ent-c{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+/* Barre et menus : style professionnel */
+.nav .tb,.nav .ab{font-size:12px;font-weight:600;border-radius:8px;border:1px solid rgba(255,255,255,.16);display:inline-flex;align-items:center;justify-content:center;gap:5px;box-shadow:none}
+.nav .tb.off,.nav .nvi .ab:not([data-nom="Enregistrer"]):not([data-nom="À vérifier"]),.nav .grp>summary{background:rgba(255,255,255,.09)!important;color:#f4f1e8!important}
+.nav .tb.on,.nav .grp>summary[style*="rgb(138, 106, 32)"]{background:#f5c842!important;color:#1a1208!important;border-color:#f5c842}
+.nav .nvi .ab[aria-label="Imprimer / Exporter"]{background:#2f7d57!important;border-color:#47996f}
+.nav .grp[open]>summary{border-color:#f5c842}
+.nav .grp .chevron{opacity:.6}
+.nav.nav.nav .grpc .masque{display:inline}
+.nav .nvi .grpc{background:#fff;border:1px solid #d5ddd7;border-radius:12px;box-shadow:0 12px 32px rgba(10,30,20,.28);padding:6px;gap:2px;min-width:230px}
+.nav.nav.nav .nvi .grpc>button.tb,.nav.nav.nav .nvi .grpc>button.ab{justify-content:flex-start;text-align:left;min-height:42px!important;padding:8px 12px;font-size:13px;background:transparent!important;color:#1c2b22!important;border:0}
+.nav.nav.nav .nvi .grpc>button:hover{background:#eef3ef!important}
+.nav.nav.nav .nvi .grpc>button.tb.on{background:#fdf0bf!important}
+.nav.nav.nav .nvi .grpc>button[data-nom="Réinitialiser la classe"]{color:#a52a1a!important;border-top:1px solid #e2e6e3;border-radius:0}
+.nav.nav.nav .nvi .grpc>button[data-nom="Se déconnecter"]{border-top:1px solid #e2e6e3;border-radius:0}
+</style>
+<style>
+/* Catégories dans les menus et les fenêtres */
+.nav .grpc .men-t{font-size:12px;font-weight:700;color:#8a6420;padding:8px 12px 2px;border-top:1px solid #e2d3a4}
+.nav .grpc .c1{order:1}.nav .grpc .c2{order:2}.nav .grpc .c3{order:3}.nav .grpc .c4{order:4}
+.nav .grpc>.men-t{flex:0 0 auto}
+.nav.nav.nav .nvi .grpc>button[data-nom]{border-top:0}
+.mo .ent-g{margin:0 0 10px;border:1px solid #c9a94f;border-radius:8px;background:#fff;padding:6px 10px 10px;min-width:0}
+.mo .ent-lg{font-size:13px;font-weight:700;color:#1f3d2b;margin-bottom:6px}
+</style>
+<style>
+/* Présentation simple et sans défilement : menu et impression */
+.grp.barre>.grpc{font-size:14px!important;min-width:min(17em,92vw)!important;max-height:calc(100dvh - 120px)!important;gap:0!important}
+.nav .grpc .men-t{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#7a857d;padding:6px 10px 1px;border-top:1px solid #e8ebe9}
+.nav .grpc .men-t.c1{border-top:0}
+.nav.nav.nav .nvi .grpc>button.ab,.nav.nav.nav .nvi .grpc>button.tb{min-height:34px!important;padding:4px 10px!important;font-size:14px!important;font-weight:500;margin:0!important}
+.mo:has(.gn-lig){display:grid!important;grid-template-columns:1fr 1fr;align-content:start;column-gap:10px;width:96vw!important;max-width:760px!important;max-height:98dvh!important;padding:10px 14px!important}
+.mo:has(.gn-lig)>*{grid-column:1/-1;min-width:0}
+.mo:has(.gn-lig) div{margin-bottom:0!important}
+.mo:has(.gn-lig)>*{margin:0 0 7px!important}
+.mo .imp-types,.mo .imp-opt,.mo .imp-forme{border:0!important;border-radius:0;padding:0!important;background:none}
+.mo:has(.gn-lig) .ent-lg{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#7a857d;margin:0 0 4px!important}
+.mo div:has(>.gn-lig){display:grid!important;grid-template-columns:1fr 1fr;gap:4px!important;margin:0!important}
+.mo .gn-lig{border:1px solid #e0e5e2;border-radius:8px;padding:0 3px 0 8px;gap:4px!important;min-height:34px;min-width:0}
+.mo .gn-lig:has(input:checked){border-color:#2f7d57;background:#eef6f1}
+.mo .gn-lig label{font-size:12.5px!important;gap:6px!important;min-width:0}
+.mo .gn-lig span[aria-hidden]{display:none}
+.mo .gn-lig button{border:0!important;background:transparent!important;width:28px!important;height:28px!important;opacity:.65}
+.mo .imp-opt,.mo .imp-forme{gap:6px 12px!important;align-content:start}
+.mo .imp-forme>label{flex:1 1 70px!important}
+.mo:has(.gn-lig) .pied{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0!important;padding:6px 0 0!important}
+.mo:has(.gn-lig) .pied .ab{min-height:36px!important;padding:4px!important;border-radius:8px;font-size:13px!important;font-weight:600;background:#fff!important;color:#1f3d2b!important;border:1px solid #c5cfc8!important}
+.mo:has(.gn-lig) .pied .ab:first-child{background:#1a3a2a!important;color:#fff!important;border-color:#1a3a2a!important}
+.mo:has(.gn-lig) .pied .ab.tout{grid-column:1/-1}
+@media (min-width:600px){.mo .imp-opt{grid-column:1}.mo .imp-forme{grid-column:2}}
+@media (max-width:599px){.mo .gn-lig label{font-size:11px!important;line-height:1.15}.mo .gn-lig input{width:13px;height:13px;flex:0 0 auto}.mo .gn-lig button{width:22px!important}.mo .gn-lig{padding:0 1px 0 5px}}
+@media (max-height:680px){.mo .gn-lig{min-height:29px}.mo:has(.gn-lig) .pied .ab{min-height:30px!important}}
+@media (max-height:520px){.grp.barre>.grpc{display:grid!important;grid-template-columns:1fr 1fr}}
+.mo:has(.ent-g):not(:has(.gn-lig)) .ent-g{border-color:#e0e5e2!important;background:#fff!important;border-radius:10px}
+.mo:has(.ent-g):not(:has(.gn-lig)) button[style*="rgb(154, 42, 26)"]{background:#fff!important;color:#a52a1a!important;border:1px solid #e3bdb7!important;border-radius:8px!important;padding:5px 12px!important;font-weight:600}
+</style>
+<style>
+/* Lisibilité maximale : menu et impression, ajustée à la taille de l'écran */
+.grp.barre>.grpc{min-width:min(19em,94vw)!important}
+.nav.nav.nav .nvi .grpc>button.ab,.nav.nav.nav .nvi .grpc>button.tb{font-size:clamp(16px,2.9vh,22px)!important;min-height:clamp(34px,6.2vh,52px)!important;font-weight:600;color:#0d150f!important;padding:3px 14px!important}
+.nav.nav.nav .nvi .grpc>button[data-nom="Réinitialiser la classe"]{color:#8f1608!important}
+.nav.nav.nav .nvi .grpc>.men-t{font-size:clamp(12px,1.9vh,15px);color:#33463a;font-weight:800}
+.mo:has(.gn-lig){max-width:min(1180px,98vw)!important;width:98vw!important;color:#0d150f}
+.mo:has(.gn-lig) .gn-lig{min-height:clamp(32px,6vh,52px);border-color:#9fb0a5;border-width:1.5px}
+.mo:has(.gn-lig) .gn-lig:has(input:checked){border-color:#14603c;border-width:2px;background:#dcefe3}
+.mo:has(.gn-lig) .gn-lig label{font-size:clamp(15px,2.5vh,20px)!important;font-weight:600;color:#0d150f;line-height:1.15!important}
+.mo .gn-lig input{width:18px;height:18px;accent-color:#14603c;flex:0 0 auto}
+.mo .gn-lig button{opacity:1!important;font-size:19px!important;width:34px!important}
+.mo:has(.gn-lig) .ent-lg{font-size:clamp(12px,1.9vh,15px)!important;color:#1f3d2b;font-weight:800}
+.mo:has(.gn-lig) .imp-opt label,.mo:has(.gn-lig)>div{font-size:clamp(14px,2.2vh,17px)!important;color:#0d150f!important}
+.mo:has(.gn-lig) .imp-forme span{font-size:12px!important;color:#5c430c!important}
+.mo:has(.gn-lig) select{font-size:clamp(15px,2.4vh,18px)!important;color:#0d150f;border-color:#8a6420!important}
+.mo:has(.gn-lig) .pied .ab{font-size:clamp(15px,2.4vh,19px)!important;font-weight:800;min-height:clamp(34px,6vh,48px)!important;border:1.5px solid #5d7566!important}
+@media (max-width:599px){
+.mo:has(.gn-lig){padding:8px 6px!important}
+.mo div:has(>.gn-lig){gap:3px!important}
+.mo:has(.gn-lig) .gn-lig label{font-size:clamp(12.5px,3.5vw,15px)!important;gap:4px!important}
+.mo .gn-lig input{width:15px;height:15px}
+.mo .gn-lig button{width:24px!important;font-size:15px!important;padding:0!important}
+.mo:has(.gn-lig) .pied .ab{font-size:13.5px!important;white-space:nowrap}
+}
+@media (max-height:520px){.nav.nav.nav .nvi .grpc>button.ab{font-size:15px!important;min-height:32px!important}}
+@media (max-width:400px){.mo:has(.gn-lig) .pied .ab{font-size:12px!important;padding:0!important;letter-spacing:-.02em}}
+@media (max-width:599px) and (max-height:760px){.mo:has(.gn-lig){max-height:99dvh!important}.mo:has(.gn-lig)>*{margin-bottom:3px!important}.mo:has(.gn-lig) .ent-lg{margin-bottom:1px!important}.mo:has(.gn-lig) .gn-lig{min-height:30px;border-width:1px}.mo:has(.gn-lig) .gn-lig label{line-height:1.05!important}.mo:has(.gn-lig)>div:not([class]):not(:has(*)){display:none}.mo:has(.gn-lig) select{height:28px!important;min-height:0!important}.mo:has(.gn-lig) .imp-forme>label{flex-direction:row!important;align-items:center;gap:4px!important}.mo:has(.gn-lig) .imp-forme select{flex:1;min-width:0}.mo:has(.gn-lig) .imp-forme .ent-lg{display:none}.mo:has(.gn-lig) .pied{padding-top:3px!important;gap:4px}.mo:has(.gn-lig) .pied .ab{min-height:32px!important}}
+</style>
+<style>
+/* Menus « Plus » et « Menu » agrandis */
+.grp.barre>.grpc{min-width:min(21em,94vw)!important;font-size:18px!important}
+.nav.nav.nav .nvi .grpc>button.ab,.nav.nav.nav .nvi .grpc>button.tb{font-size:clamp(20px,3.5vh,28px)!important;min-height:clamp(42px,7.4vh,64px)!important;gap:12px;padding:3px 18px!important}
+.nav.nav.nav .nvi .grpc>.men-t{font-size:clamp(14px,2.2vh,18px)!important;padding:5px 16px 0!important}
+@media (max-height:600px){.nav.nav.nav .nvi .grpc>button.ab,.nav.nav.nav .nvi .grpc>button.tb{font-size:18px!important;min-height:38px!important}.nav.nav.nav .nvi .grpc>.men-t{font-size:12px!important}}
+@media (max-height:520px){.nav.nav.nav .nvi .grpc>button.ab,.nav.nav.nav .nvi .grpc>button.tb{font-size:16px!important;min-height:34px!important;padding:2px 10px!important}}
+</style>
 </head>
 <body>
 <style>.gd{width:min(640px,94vw);max-height:88vh;padding:0;border:3px solid #b08020;border-radius:12px;background:#f4ead0;color:#10291f;font:16px/1.5 Arial,sans-serif}.gd::backdrop{background:rgba(0,0,0,.6)}.gd>div{padding:0 18px 16px}.gd h2{margin:14px 0;font-size:21px;color:#0b3a30}.gd h3{margin:14px 0 4px;font-size:17px;color:#0b3a30}.gd ul,.gd ol{margin:0;padding-left:20px}.gd form{position:sticky;bottom:0;background:#f4ead0;padding:10px 18px;margin:0}.gd button{width:100%;height:42px;border:0;border-radius:8px;background:#0b3a30;color:#ffe135;font-size:16px;font-weight:800}</style>
@@ -248,7 +354,7 @@ html,body{overscroll-behavior-y:none}</style>
 <dialog class="gd" id="guide-gn" aria-labelledby="guide-t"><div>
 <h2 id="guide-t">Guide d’utilisation</h2>
 <details id="apropos-gn"><summary style="cursor:pointer;font-weight:700;padding:8px 0">ℹ️ À propos de l’application</summary>
-<ul><li><b>Saram École GN</b> : notes, élèves et documents scolaires.</li><li>Version gratuite, numéro 2.61.81 du 01/01/2027.</li><li>Contact : <a href="mailto:bahousmane611@gmail.com">bahousmane611@gmail.com</a>, WhatsApp +224 622 31 46 95.</li><li>Gardez chaque semaine une copie de sauvegarde hors de l’appareil : bouton 🖨️, « 📦 Exporter tout / Importer ».</li></ul></details>
+<ul><li><b>Saram École GN</b> : notes, élèves et documents scolaires.</li><li>Version gratuite, numéro 2.61.95 du 01/01/2027.</li><li>Contact : <a href="mailto:bahousmane611@gmail.com">bahousmane611@gmail.com</a>, WhatsApp +224 622 31 46 95.</li><li>Gardez chaque semaine une copie de sauvegarde hors de l’appareil : bouton 🖨️, « 📦 Exporter tout / Importer ».</li></ul></details>
 <h3>1. Se connecter</h3><ul><li>Choisissez « Administrateur » ou « Visiteur », tapez le mot de passe, puis « Se connecter ».</li><li>En cas d’oubli, touchez « Mot de passe oublié ? » : le code est fourni par l’administrateur.</li></ul>
 <h3>2. Préparer l’école (administrateur)</h3><ol><li>Menu, puis « ⚙️ En-tête » : renseignez les informations qui figurent sur les documents.</li><li>Menu, puis « 🏫 Classes » : ajoutez vos classes.</li><li>Onglet « Inscription » : inscrivez les élèves ou importez une liste.</li></ol>
 <h3>3. Travailler au quotidien</h3><ul><li><b>Saisie</b> : entrez les notes, ou importez-les.</li><li><b>Résultats</b> : consultez les résultats du trimestre.</li><li>Sous « Plus » : <b>Fin d’An.</b>, <b>Par matière</b> et <b>Âges</b>.</li></ul>
@@ -678,7 +784,7 @@ var SK = "gn_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.81";
+var APP_VERSION = "2.61.95";
 var APP_BUILD = "01/01/2027";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -1833,6 +1939,10 @@ function ajuster(o) {
   tous.forEach(function (e) {
     e.setAttribute("data-f", parseFloat(getComputedStyle(e).fontSize));
   });
+  // un matricule ne se coupe jamais au tiret
+  Array.prototype.forEach.call(z.querySelectorAll("td"), function (c) {
+    if (/^\S+-\S+$/.test(c.textContent.trim())) c.style.whiteSpace = "nowrap";
+  });
   function utile() {
     return ((land ? 297 : 210) - 16) * MM;
   }
@@ -2127,6 +2237,13 @@ function _xlsx() {
             };
             var table = function table(t) {
               var pris = new Set();
+              // long tableau : plusieurs pages lisibles (au lieu d'une seule réduite), titres répétés
+              if (t.rows.length > 30) {
+                var tetes = 0;
+                while (tetes < t.rows.length && [].every.call(t.rows[tetes].cells, function (c) { return c.tagName === "TH"; })) tetes++;
+                ws.pageSetup.fitToHeight = 0;
+                if (tetes) ws.pageSetup.printTitlesRow = y + ":" + (y + tetes - 1);
+              }
               _toConsumableArray(t.rows).forEach(function (r, i) {
                 var x = 1;
                 _toConsumableArray(r.cells).forEach(function (td) {
@@ -3149,7 +3266,7 @@ function bHdrS(h) {
 }
 var canTit = function canTit(t) {
   return {
-    "Vu le DSEE": "Vu le DSE",
+    "Vu le DSE": "Vu le DSE",
     "Chargé(e) de cours": "Chargé(e) de classe"
   }[t] || t;
 };
@@ -3466,12 +3583,12 @@ function pSynth(_ref20) {
   var g = function g(t, n) {
     return "<th colspan=\"".concat(n, "\">").concat(t, "</th>");
   };
-  oPW("".concat(bHdrS(header), "<div style=\"text-align:center;margin:8px;font-weight:700;font-family:'Times New Roman',serif\">SYNTHÈSE DES RÉSULTATS DES ÉVALUATIONS<br>").concat(ann ? "FIN D'ANNÉE" : tri.toUpperCase() + " TRIMESTRE", "<br>Année Scolaire : ").concat(esc(header.annee), "</div><table style=\"font-size:8pt\"><thead><tr><th rowspan=\"2\">N°</th><th rowspan=\"2\">NIVEAUX</th><th rowspan=\"2\">G P</th>").concat(g("INSCRITS", 3)).concat(g("ONT COMPOSÉ", 3)).concat(g("N'ONT PAS COMPOSÉ", 3)).concat(g("ONT LA MOYENNE", 3)).concat(g("N'ONT PAS LA MOYENNE", 3)).concat(g("POURCENTAGE DES ADMIS(ES)", 2), "<th rowspan=\"2\">OBS.</th></tr><tr>").concat("<th>G</th><th>F</th><th>T</th>".repeat(5), "<th>T</th><th>F</th></tr></thead><tbody>").concat(rows, "<tr style=\"height:30px;font-weight:900\"><td colspan=\"2\">TOTAL</td>").concat(cells(T.gp, T), "</tr></tbody></table><div style=\"text-align:right;margin:16px 40px;font-size:10pt\">Fait à ").concat(esc(header.ep) || "…………", " le ").concat(header.vierge ? "……/……/………" : toDay(), "<br><br>", header.vierge ? sigMain("Le Directeur") : "<b>Le Directeur</b><br><br><br>M………………………………………", "</div>"), true);
+  oPW("".concat(bHdrS(header), "<div style=\"text-align:center;margin:8px;font-weight:700;font-family:'Times New Roman',serif\">SYNTHÈSE DES RÉSULTATS DES ÉVALUATIONS<br>").concat(ann ? "FIN D'ANNÉE" : tri.toUpperCase() + " TRIMESTRE", "<br>Année Scolaire : ").concat(esc(header.annee), "</div><table style=\"font-size:8pt\"><thead><tr><th rowspan=\"2\">N°</th><th rowspan=\"2\">NIVEAUX</th><th rowspan=\"2\">G P</th>").concat(g("INSCRITS", 3)).concat(g("ONT COMPOSÉ", 3)).concat(g("N'ONT PAS COMPOSÉ", 3)).concat(g("ONT LA MOYENNE", 3)).concat(g("N'ONT PAS LA MOYENNE", 3)).concat(g("POURCENTAGE DES ADMIS(ES)", 2), "<th rowspan=\"2\">OBS.</th></tr><tr>").concat("<th>G</th><th>F</th><th>T</th>".repeat(5), "<th>T</th><th>F</th></tr></thead><tbody>").concat(rows, "<tr style=\"height:30px;font-weight:900\"><td colspan=\"2\">TOTAL</td>").concat(cells(T.gp, T), "</tr></tbody></table><div style=\"text-align:right;margin:16px 40px;font-size:10pt\">Fait à ").concat(esc(header.ep) || "…………", " le ").concat(header.vierge ? "……/……/………" : toDay(), "<br><br>", header.vierge ? sigMain("Le Directeur") : "<b>Le Directeur</b><br><br><br>" + esc(((_ref20.sigs || {}).centre || {}).nom || "M………………………………………") + "", "</div>"), true);
 }
 function expXls(ranked, header, tri, mat) {
   var tab = "\t",
     nl = "\n";
-  var s = "".concat(ministere(header.mepu)).concat(tab, "IRE: ").concat(header.ire).concat(tab, "DSEE: ").concat(header.dsee).concat(tab).concat(tab, "RÉPUBLIQUE DE GUINÉE").concat(tab).concat(DV).concat(nl, "EP: ").concat(header.ep).concat(tab, "CLASSE: ").concat(header.classe).concat(nl, "RÉSULTATS DU ").concat(tri.toUpperCase(), " TRIMESTRE").concat(nl, "ANNÉE: ").concat(header.annee).concat(nl).concat(nl);
+  var s = "".concat(ministere(header.mepu)).concat(tab, "IRE: ").concat(header.ire).concat(tab, "DSE: ").concat(header.dsee).concat(tab).concat(tab, "RÉPUBLIQUE DE GUINÉE").concat(tab).concat(DV).concat(nl, "EP: ").concat(header.ep).concat(tab, "CLASSE: ").concat(header.classe).concat(nl, "RÉSULTATS DU ").concat(tri.toUpperCase(), " TRIMESTRE").concat(nl, "ANNÉE: ").concat(header.annee).concat(nl).concat(nl);
   s += ["N°", "Rang", "Matricule", "Prénoms", "NOM", "Sexe"].concat(_toConsumableArray(mat), ["Total", "Moy T1", "Moy T2", "Moy T3", "Tot Moy", "Moy Ann", "Admis", "Observation"]).join(tab) + nl;
   ranked.forEach(function (e, i) {
     var _e$c$tri6, _e$c$tri$total, _e$c$tri7, _e$c$1er, _e$c$2ème, _e$c$3ème;
@@ -4404,7 +4521,17 @@ var lst = function lst(el, nb, vierge) {
 var SAUT = '<div style="break-after:page"></div>';
 function couv(h, titre) {
   var _h$dpe3;
-  return "<div style=\"text-align:center;line-height:2;height:175mm\"><b>RÉPUBLIQUE DE GUINÉE</b><br><i>".concat(DV, "</i><br><img src=\"").concat(LOGO_A, "\" style=\"height:70px\"><br>MINISTÈRE DE L'ÉDUCATION NATIONALE, DE L'ALPHABÉTISATION, DE L'ENSEIGNEMENT TECHNIQUE ET DE LA FORMATION PROFESSIONNELLE<br>INSPECTION RÉGIONALE DE L'ÉDUCATION DE ").concat(sec(h.ire), "<br>DIRECTION PRÉFECTORALE DE L'ÉDUCATION DE ").concat(sec((_h$dpe3 = h.dpe) !== null && _h$dpe3 !== void 0 ? _h$dpe3 : h.ire), "<br>DÉLÉGATION SCOLAIRE DE L'ENSEIGNEMENT ÉLÉMENTAIRE DE ").concat(sec(h.dsee), "<h1 style=\"margin:18px\">").concat(titre, "</h1><b>CLASSE : ").concat((h.vierge ? "…………………" : esc(nivDe(h.classe))), "</b><br>ÉCOLE ÉLÉMENTAIRE DE : ").concat(sec(h.ep), "<br>ANNÉE SCOLAIRE ").concat(esc(h.annee), "</div>");
+  var marine = "#14213d";
+  var sigle = ministere(h.mepu) || "MENA-ETFP";
+  var v = function v(x) {
+    return x ? esc(x) : "…………………";
+  };
+  var bloc = function bloc(style, txt) {
+    return "<div style=\"" + style + "\">" + txt + "</div>";
+  };
+  // filet en image : Word ne reprend pas la bordure d'un bloc vide
+  var filet = "<div style=\"line-height:0\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAACCAIAAABHSPqOAAAAJklEQVR4nO3OQREAAAQAMCEUEET/WlrwsLsFWGQ1ALAszgcA8NAAdp06H0cJgEIAAAAASUVORK5CYII=\" style=\"height:2px;width:640px;max-width:100%\"></div>";
+  return "<div style=\"text-align:center;line-height:1.5;height:175mm;color:" + marine + "\">" + bloc("font-size:15pt;font-weight:700;letter-spacing:2px", "RÉPUBLIQUE DE GUINÉE") + bloc("font-style:italic", DV) + bloc("margin:6px 0 8px", "<img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAAAFCAIAAAAokYJYAAAAL0lEQVR4nGM4J6g2CNGfi2KDEDFMSRiMaMBjazQKR6NwNAoHOrZGo3A0Ckd6FAIAWPbFBjYnHOMAAAAASUVORK5CYII=\" style=\"height:5px;width:150px\">") + bloc("", "<img src=\"" + LOGO_A + "\" style=\"height:72px\">") + bloc("margin-top:8px;font-weight:700", String(sigle).trim().toUpperCase() === "MENA-ETFP" ? "MINISTÈRE DE L'ÉDUCATION NATIONALE, DE L'ALPHABÉTISATION,<br>DE L'ENSEIGNEMENT TECHNIQUE ET DE LA FORMATION PROFESSIONNELLE<br>(MENA-ETFP)" : esc(sigle)) + bloc("margin-top:6px;color:#444", "IRE : " + v(h.ire) + "<br>DPE : " + v((_h$dpe3 = h.dpe) !== null && _h$dpe3 !== void 0 ? _h$dpe3 : h.ire) + "<br>DSE : " + v(h.dsee)) + bloc("margin-top:64px", filet) + "<h1 style=\"margin:14px 0;font-size:28pt;letter-spacing:3px;color:" + marine + "\">" + titre + "</h1>" + filet + bloc("margin-top:72px;font-size:18pt;font-weight:700", "CLASSE : " + v(h.vierge ? "" : h.classe)) + bloc("margin-top:10px;font-size:14pt", "EP : " + v(h.ep)) + bloc("margin-top:6px;font-size:14pt", "ANNÉE SCOLAIRE " + esc(h.annee)) + "</div>";
 }
 // Jours du registre : clé = jour JavaScript (1 = lundi … 0 = dimanche)
 var ORDRE = [1, 2, 3, 4, 5, 6, 0],
@@ -4451,7 +4578,7 @@ function pRegistre(_ref39) {
     var parts = [],
       reste = l.length;
     if (reste > 22) while (reste > (vierge ? 18 : 21)) {
-      var pris = Math.min(26, reste - 3);
+      var pris = Math.min(26, reste - 8);
       parts.push(pris);
       reste -= pris;
     }
@@ -4490,7 +4617,7 @@ function pListe(_ref42) {
       return "<td>".concat(esc(k === "naiss" ? (p[k] || "").split("-").reverse().join("/") : p[k]), "</td>");
     }).join(""), "</tr>");
   }).join("");
-  oPW("<table width=\"100%\" style=\"width:100%;border-collapse:collapse;font-size:9pt;line-height:1.3\"><tr><td style=\"border:none;width:34%\">MENA<br>IRE/DPE : ".concat(sec(h.ire), "<br>DSEE : ").concat(sec(h.dsee), "<br>EP : ").concat(sec(h.ep), "<br>NIVEAU : ").concat((h.vierge ? "…………………" : esc(nivDe(h.classe))), "</td><td style=\"border:none;width:32%;text-align:center\"><img src=\"").concat(LOGO_A, "\" width=\"56\" style=\"width:56px\"></td><td style=\"border:none;width:34%;text-align:center\"><b>RÉPUBLIQUE DE GUINÉE</b><br>").concat(DV, "</td></tr></table><h3 style=\"text-align:center\">LISTE NOMINATIVE — ANNÉE SCOLAIRE ").concat(esc(h.annee), "</h3><table style=\"font-size:9pt\"><colgroup><col style=\"width:3%\"><col style=\"width:11%\"><col style=\"width:17%\"><col style=\"width:4%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:17%\"><col style=\"width:15%\"><col style=\"width:8%\"><col style=\"width:9%\"></colgroup><thead><tr><th rowspan=\"2\">N°</th><th rowspan=\"2\">Matricule</th><th rowspan=\"2\">Élève</th><th rowspan=\"2\">Sexe</th><th colspan=\"2\">Date et lieu de<br>naissance</th><th colspan=\"2\">Filiation</th><th colspan=\"2\">Tuteur/Tutrice</th></tr><tr><th>Date</th><th>Lieu</th><th>Père</th><th>Mère</th><th>Domicile</th><th>Téléphone</th></tr></thead><tbody>").concat(rows, "</tbody></table>"), true);
+  oPW("<table width=\"100%\" style=\"width:100%;border-collapse:collapse;font-size:9pt;line-height:1.3\"><tr><td style=\"border:none;width:34%\">MENA<br>IRE/DPE : ".concat(sec(h.ire), "<br>DSE : ").concat(sec(h.dsee), "<br>EP : ").concat(sec(h.ep), "<br>NIVEAU : ").concat((h.vierge ? "…………………" : esc(nivDe(h.classe))), "</td><td style=\"border:none;width:32%;text-align:center\"><img src=\"").concat(LOGO_A, "\" width=\"56\" style=\"width:56px\"></td><td style=\"border:none;width:34%;text-align:center\"><b>RÉPUBLIQUE DE GUINÉE</b><br>").concat(DV, "</td></tr></table><h3 style=\"text-align:center\">LISTE NOMINATIVE — ANNÉE SCOLAIRE ").concat(esc(h.annee), "</h3><table style=\"font-size:9pt\"><colgroup><col style=\"width:3%\"><col style=\"width:11%\"><col style=\"width:17%\"><col style=\"width:4%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:17%\"><col style=\"width:15%\"><col style=\"width:8%\"><col style=\"width:9%\"></colgroup><thead><tr><th rowspan=\"2\">N°</th><th rowspan=\"2\">Matricule</th><th rowspan=\"2\">Élève</th><th rowspan=\"2\">Sexe</th><th colspan=\"2\">Date et lieu de<br>naissance</th><th colspan=\"2\">Filiation</th><th colspan=\"2\">Tuteur/Tutrice</th></tr><tr><th>Date</th><th>Lieu</th><th>Père</th><th>Mère</th><th>Domicile</th><th>Téléphone</th></tr></thead><tbody>").concat(rows, "</tbody></table>"), true);
 }
 var DISC = [["LECTURE", "Lecture"], ["DICTÉE et QUEST", "Dictée et Questions"], ["RÉDACTION", "Rédaction"], ["GÉOGRAPHIE", "Géographie"], ["ÉCRITURE", "Écriture"], ["HISTOIRE", "Histoire"], ["CALCUL", "Calcul"], ["SCIENCES", "Sciences"], ["R.CHANT", "Récitation et Chant"], ["ECM", "Éducation Civique et Morale"], ["DESSIN", "Dessin"]];
 function pCahier(_ref43) {
@@ -4502,45 +4629,69 @@ function pCahier(_ref43) {
   var nb = opts.nb,
     vierge = opts.vierge;
   var l = lst(eleves, nb, vierge);
+  while (l.length % 7) l.push(null);
   var rg = TR.map(function (t) {
     return rankEl(eleves, mat, t);
   });
+  var ra = rankEl(eleves, mat, null, "ann");
   var V = function V(x) {
     return x === null || x === undefined ? "" : fmt(x);
   };
   var bloc = function bloc(e, i) {
     var r = e && cEl(e, mat);
+    var an = e && ra.find(function (x) {
+      return x.id === e.id;
+    });
+    // trimestres réellement saisis : même base pour les matières, le total et la moyenne annuels
+    var faits = r ? TR.filter(function (t) {
+      return r.c[t].total !== null;
+    }) : [];
+    var moyenne = function moyenne(f) {
+      return faits.length ? fmt(arr(faits.reduce(function (a, t) {
+        return a + (Number(f(t)) || 0);
+      }, 0) / faits.length)) : "";
+    };
+    // hauteur de ligne : la page est remplie (la dernière garde la place des signatures)
+    var haut = i >= l.length - 7 ? 20 : 23;
     return "<tbody style=\"break-inside:avoid;page-break-inside:avoid\">" + [0, 1, 2, 3].map(function (k) {
       var t = TR[k],
         q = t && e && rg[k].find(function (x) {
           return x.id === e.id;
         });
-      return "<tr style=\"".concat(k === 0 ? "border-top:3px solid #000" : "", "\">").concat(k === 0 ? "<td rowspan=\"4\">".concat(i + 1, "</td><td rowspan=\"4\">").concat(esc(e === null || e === void 0 ? void 0 : e.matricule), "</td><td rowspan=\"4\">").concat(nomC(e), "</td>") : "", "<td>").concat(t ? k + 1 : "Moy", "</td>").concat(DISC.map(function (_ref44) {
+      return "<tr style=\"".concat(k === 0 ? "border-top:3px solid #000;" : "", "height:" + haut + "px\">").concat(k === 0 ? "<td rowspan=\"4\">".concat(i + 1, "</td><td rowspan=\"4\">").concat(esc(e === null || e === void 0 ? void 0 : e.matricule), "</td><td rowspan=\"4\">").concat(e ? "<span style=\"white-space:nowrap\">" + esc(majPre(e.prenom)) + "</span><br><b>" + esc(majNom(e.nom)) + "</b>" : "", "</td>") : "", "<td>").concat(t ? k + 1 : "Moy", "</td>").concat(DISC.map(function (_ref44) {
         var _e$notes$t;
         var _ref45 = _slicedToArray(_ref44, 2),
           m = _ref45[1];
-        return "<td>".concat(!e ? "" : t ? virg(esc((_e$notes$t = e.notes[t]) === null || _e$notes$t === void 0 ? void 0 : _e$notes$t[m])) : annMat(e, m), "</td>");
-      }).join(""), "<td>").concat(t && r ? V(r.c[t].total) : "", "</td>").concat(k === 0 ? "<td rowspan=\"4\"><b>".concat(r ? V(r.c.moyAnn) : "", "</b></td>") : "", "<td>").concat(q ? q.rang : "", "</td><td style=\"padding-left:5px;padding-right:5px;white-space:nowrap\">").concat(q && q.c[t].moy !== null ? gObs(q.c[t].moy) : "", "</td>", "</tr>");
+        return "<td>".concat(!e ? "" : t ? virg(esc((_e$notes$t = e.notes[t]) === null || _e$notes$t === void 0 ? void 0 : _e$notes$t[m])) : virg(moyenne(function (x) {
+          return (e.notes[x] || {})[m];
+        })), "</td>");
+      }).join(""), "<td>").concat(t ? r ? V(r.c[t].total) : "" : r ? "<b>" + moyenne(function (x) {
+        return r.c[x].total;
+      }) + "</b>" : "", "</td>").concat(k === 0 ? "<td rowspan=\"4\"><b>".concat(r ? V(r.c.moyAnn) : "", "</b></td>") : "", "<td>").concat(t ? q ? q.rang : "" : an ? "<b>" + an.rang + "</b>" : "", "</td><td style=\"padding-left:5px;padding-right:5px;white-space:nowrap\">").concat(t ? q && q.c[t].moy !== null ? gObs(q.c[t].moy) : "" : r && r.c.moyAnn !== null ? "<b>" + gObs(r.c.moyAnn) + "</b>" : "", "</td>", "</tr>");
     }).join("") + "</tbody>";
   };
   var v = thM;
-  var tete = "<thead><tr><th>N°</th><th>MATRICULE</th><th>PRÉNOMS ET NOM</th>".concat(v("TRIMESTRE")).concat(DISC.map(function (_ref46) {
-    var _ref47 = _slicedToArray(_ref46, 1),
-      x = _ref47[0];
-    return v(x);
-  }).join("")).concat(v("TOTAL GÉNÉRAL")).concat(v("MOYENNES ANNUELLES")).concat(v("RANG"), "<th>OBS.</th></tr></thead>");
+  var h2 = function h2(t) {
+    return v(t).replace("<th ", "<th rowspan=\"2\" ");
+  };
+  var fixe = function fixe(t) {
+    return "<th rowspan=\"2\">" + t + "</th>";
+  };
+  var tete = "<thead><tr>" + fixe("N°") + fixe("MATRICULE") + fixe("PRÉNOMS ET NOM") + h2("TRIMESTRE") + "<th colspan=\"" + DISC.length + "\">DISCIPLINE</th>" + h2("TOTAL GÉNÉRAL") + h2("MOYENNES ANNUELLES") + h2("RANG") + fixe("OBS.") + "</tr><tr>" + DISC.map(function (d) {
+    return v(d[0]);
+  }).join("") + "</tr></thead>";
   var pages = [];
-  var par = PRN.t >= 16 ? 3 : PRN.t >= 13 ? 4 : 5; // élèves par page selon la taille de police
+  var par = 7; // 7 élèves par page ; une page trop haute est réduite à l'impression
+  var signatures = "<div class=\"sigb\" style=\"display:flex;justify-content:space-between;margin-top:14px;break-inside:avoid;page-break-inside:avoid\">".concat(h.vierge ? "<div>" + sigMain("Le/La Chargé(e) de Classe") + "</div><div style=\"text-align:center\">" + sigMain("Le DIRECTEUR") + "</div>" : "<b style=\"text-align:center\">Le/La Chargé(e) de Classe<br><br><br>" + esc((sigs.droite || {}).nom || "……………………") + "</b><b style=\"text-align:center\">Le DIRECTEUR<br><br><br>" + esc((sigs.centre || {}).nom || "……………………") + "</b>", "</div>");
   var _loop = function _loop(i) {
-    pages.push("<table class=\"".concat(i + par === l.length ? "fin" : "", "\" style=\"font-size:8pt;text-align:center\">").concat(tete).concat(l.slice(i, i + par).map(function (e, j) {
+    pages.push("<div class=\"unepage\" style=\"break-inside:avoid\"><table class=\"fin\" style=\"font-size:8pt;text-align:center\">" + tete + l.slice(i, i + par).map(function (e, j) {
       return bloc(e, i + j);
-    }).join(""), "</table>"));
+    }).join("") + "</table>" + (i + par >= l.length ? signatures : "") + "</div>");
   };
   for (var i = 0; i < l.length; i += par) {
     _loop(i);
   }
-  // dernière page pleine : lignes un peu resserrées pour que les signatures restent sous le tableau
-  oPW('<style>.cadre table.fin tr:not(.lg)>td:not([style*="border"]){height:1.1em!important;line-height:1.05;padding-top:0!important;padding-bottom:0!important;}</style>' + couv(h, "CAHIER DES COMPOSITIONS") + SAUT + pages.join(SAUT) + "<div class=\"sigb\" style=\"display:flex;justify-content:space-between;margin-top:14px;break-inside:avoid;page-break-inside:avoid\">".concat(h.vierge ? "<div>" + sigMain("Le/La Chargé(e) de Classe") + "</div><div style=\"text-align:center\">" + sigMain("Le DIRECTEUR") + "</div>" : "<b>Le/La Chargé(e) de Classe</b><b style=\"text-align:center\">Le DIRECTEUR<br><br><br>" + esc(sigs.centre.nom) + "</b>", "</div>"), true);
+  oPW('<style>.cadre table.fin tr:not(.lg)>td:not([style*="border"]){height:1.1em!important;line-height:1.05;padding-top:0!important;padding-bottom:0!important;}</style>' + couv(h, "CAHIER DES COMPOSITIONS") + SAUT + pages.join(SAUT), true);
 }
 // ═══ TABLEAU DES ÂGES ET DE SCOLARITÉS ═══
 // Âge atteint au 31 décembre de la rentrée ; années à l'école = niveau de la classe + redoublements
@@ -8318,11 +8469,13 @@ function PDlg(_ref106) {
       header: hd,
       classes: classes,
       tri: tri,
+      sigs: sg,
       opts: opts
     });else if (type === "synthann") pSynth({
       header: hd,
       classes: classes,
       tri: "ann",
+      sigs: sg,
       opts: opts
     });else if (type === "matieres") pMoyMat({
       header: hd,
@@ -8382,13 +8535,7 @@ function PDlg(_ref106) {
     }, c);
   }), /*#__PURE__*/React.createElement("option", {
     value: "*"
-  }, "Toutes les classes (téléchargement)")), React.createElement("button",{type:"button",className:"ab",onClick:onClose,style:{flex:"0 0 auto",marginLeft:"auto",height:30,minHeight:0,padding:"0 12px",background:"#eee",color:"#111",border:"1px solid #bbb"}},"Annuler")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginBottom: 12
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: cL
-  }, "TYPE DE FICHE"), /*#__PURE__*/React.createElement("div", {
+  }, "Toutes les classes (téléchargement)")), React.createElement("button",{type:"button",className:"ab",onClick:onClose,style:{flex:"0 0 auto",marginLeft:"auto",height:30,minHeight:0,padding:"0 12px",background:"#eee",color:"#111",border:"1px solid #bbb"}},"Annuler")), /*#__PURE__*/React.createElement("div", { className: "ent-g imp-types" }, React.createElement("div", { className: "ent-lg" }, "Type de fiche"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexDirection: "column",
@@ -8473,14 +8620,7 @@ function PDlg(_ref106) {
   }, "✏️ Modifier le contenu"), type === "resultats" && tri !== TR[2] && /*#__PURE__*/React.createElement(ChoixMat, {
     avecMat: avecMat,
     setAvecMat: setAvecMat
-  }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 14,
-      flexWrap: "wrap",
-      marginBottom: 12
-    }
-  }, /*#__PURE__*/React.createElement("label", {
+  }), /*#__PURE__*/React.createElement("div", { className: "ent-g imp-opt", style: { display: "flex", gap: 14, flexWrap: "wrap" } }, React.createElement("div", { className: "ent-lg", style: { width: "100%" } }, "Options"), /*#__PURE__*/React.createElement("label", {
     style: {
       display: "flex",
       alignItems: "center",
@@ -8509,14 +8649,7 @@ function PDlg(_ref106) {
     onChange: function onChange(e) {
       return setInterl(e.target.checked);
     }
-  }), "Interlignes (écriture manuelle)")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 10,
-      flexWrap: "wrap",
-      marginBottom: 12
-    }
-  }, /*#__PURE__*/React.createElement("label", {
+  }), "Interlignes (écriture manuelle)")), /*#__PURE__*/React.createElement("div", { className: "ent-g imp-forme", style: { display: "flex", gap: 10, flexWrap: "wrap" } }, React.createElement("div", { className: "ent-lg", style: { width: "100%" } }, "Mise en forme"), /*#__PURE__*/React.createElement("label", {
     style: {
       display: "flex",
       flexDirection: "column",
@@ -9236,7 +9369,7 @@ function ClsDlg(_ref115) {
       color: "#1a3a2a"
     }
   }, "🏫 Gestion des classes"), /*#__PURE__*/React.createElement("div", {
-    style: {
+    className: "ent-g", style: {
       background: "#f0f8f0",
       borderRadius: 8,
       padding: "12px",
@@ -9372,7 +9505,7 @@ function ClsDlg(_ref115) {
       fontSize: 11,
       color: "#555"
     }
-  }, "Aperçu : ", /*#__PURE__*/React.createElement("b", null, "".concat(bn, " ").concat(sf).trim()))), /*#__PURE__*/React.createElement("div", {
+  }, "Aperçu : ", /*#__PURE__*/React.createElement("b", null, "".concat(bn, " ").concat(sf).trim()))), React.createElement("div", { className: "ent-g" }, /*#__PURE__*/React.createElement("div", {
     style: {
       fontWeight: 700,
       fontSize: 12,
@@ -9420,7 +9553,7 @@ function ClsDlg(_ref115) {
         fontSize: 11
       }
     }, "Supprimer"));
-  })), sup && /*#__PURE__*/React.createElement(SupClasse, {
+  }))), sup && /*#__PURE__*/React.createElement(SupClasse, {
     nom: sup,
     mdp: mdp,
     onOk: function onOk() {
@@ -9812,7 +9945,7 @@ function Login(_ref118) {
         h("button", { type: "button", className: "cnx-lien", onClick: function () { setRm(true); } }, "Mot de passe oublié ?"),
         f.err && h("div", { className: "cnx-msg cnx-err", role: "alert" }, f.err),
         h("button", { type: "submit", className: "cnx-ok" }, "Se connecter"),
-        h("button", { type: "button", className: "cnx-non", style: { marginTop: 8 }, onClick: function () { document.getElementById("guide-gn").showModal(); } }, "GUIDE"), React.createElement("button", { type: "button", className: "cnx-non", style: { marginTop: 8 }, onClick: function () { document.getElementById("dec-gn").showModal(); } }, "DÉCOUVRIR LA GUINÉE")
+        h("button", { type: "button", className: "cnx-non", style: { marginTop: 8 }, onClick: function () { document.getElementById("guide-gn").showModal(); } }, "📖 Guide"), React.createElement("button", { type: "button", className: "cnx-non", style: { marginTop: 8 }, onClick: function () { document.getElementById("dec-gn").showModal(); } }, "🌍 Découvrir la Guinée")
       ) : h("form", { onSubmit: envoi(dR), autoComplete: "on" },
         h("h2", null, "Réinitialiser le mot de passe"),
         champ("Utilisateur", h("select", { value: rf.user, onChange: maj(setRf, "user") }, h("option", { value: "" }, "-- Choisir --"), roles)),
@@ -12957,7 +13090,7 @@ function App() {
       titre: actif ? actif.l : "Plus",
       fermer: true,
       fond: actif ? "#8a6a20" : "#555"
-    }, autres.map(bouton)), /*#__PURE__*/React.createElement("button", { type: "button", className: "ab", "aria-label": "Actualiser", title: "Actualiser l'application", onClick: function () { if (document.activeElement) document.activeElement.blur(); setTimeout(applyUpdate, 300); /* les saisies sont déjà enregistrées automatiquement */ }, style: { background: "#0b5a43", color: "#fff", minWidth: 34, justifyContent: "center" } }, "⟳", /*#__PURE__*/React.createElement("span", { className: "masque" }, " Actualiser")));
+    }, React.createElement("div", { key: "tp", className: "men-t " }, "Bilans et statistiques"), autres.map(bouton)), /*#__PURE__*/React.createElement("button", { type: "button", className: "ab", "aria-label": "Actualiser", title: "Actualiser l'application", onClick: function () { if (document.activeElement) document.activeElement.blur(); setTimeout(applyUpdate, 300); /* les saisies sont déjà enregistrées automatiquement */ }, style: { background: "#0b5a43", color: "#fff", minWidth: 34, justifyContent: "center" } }, "⟳", /*#__PURE__*/React.createElement("span", { className: "masque" }, " Actualiser")));
   }(), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
@@ -13008,8 +13141,8 @@ function App() {
     }, " Menu")),
     fermer: true,
     fond: "#555"
-  }, isA && /*#__PURE__*/React.createElement("button", {
-    className: "ab",
+  }, isA && React.createElement("div", { key: "t1", className: "men-t c1" }, "École et classes"), React.createElement("div", { key: "t2", className: "men-t c2" }, "Mon compte"), React.createElement("div", { key: "t3", className: "men-t c3" }, "Application et aide"), isA && React.createElement("div", { key: "t4", className: "men-t c4" }, "Zone sensible"), isA && /*#__PURE__*/React.createElement("button", {
+    className: "ab c1",
     onClick: function onClick() {
       setShowCfg(function (v) {
         return !v;
@@ -13023,7 +13156,7 @@ function App() {
       color: "#fff"
     }
   }, "⚙️ En-tête"), isA && /*#__PURE__*/React.createElement("button", {
-    className: "ab",
+    className: "ab c1",
     "aria-label": "Gérer les classes",
     "data-nom": "Gérer les classes",
     onClick: function onClick() {
@@ -13033,15 +13166,15 @@ function App() {
       background: "#3a5a8a",
       color: "#fff"
     }
-  }, "🏫 Classes"), React.createElement("button", { type: "button", className: "ab", onClick: function () { document.getElementById("guide-gn").showModal(); } }, "GUIDE"), /*#__PURE__*/React.createElement("button", {
-    className: "ab",
+  }, "🏫 Classes"), React.createElement("button", { type: "button", className: "ab c3", onClick: function () { document.getElementById("guide-gn").showModal(); } }, "📖 Guide"), /*#__PURE__*/React.createElement("button", {
+    className: "ab c3",
     onClick: applyUpdate,
     style: {
       background: "#2d6a4f",
       color: "#fff"
     }
   }, "⟳ Actualiser l'application"), /*#__PURE__*/React.createElement("button", {
-    className: "ab",
+    className: "ab c2",
     "aria-label": "Changer le mot de passe",
     "data-nom": "Changer le mot de passe",
     onClick: function onClick() {
@@ -13051,8 +13184,8 @@ function App() {
       background: "#5a4a7a",
       color: "#fff"
     }
-  }, "🔑 Mot de passe"), /*#__PURE__*/React.createElement("button", { type: "button", className: "ab", onClick: function () { document.getElementById("dec-gn").showModal(); } }, "DÉCOUVRIR LA GUINÉE"), isA && /*#__PURE__*/React.createElement("button", {
-    className: "ab",
+  }, "🔑 Mot de passe"), /*#__PURE__*/React.createElement("button", { type: "button", className: "ab c3", onClick: function () { document.getElementById("dec-gn").showModal(); } }, "🌍 Découvrir la Guinée"), isA && /*#__PURE__*/React.createElement("button", {
+    className: "ab c4",
     "aria-label": "Réinitialiser la classe",
     "data-nom": "Réinitialiser la classe",
     onClick: function onClick() {
@@ -13063,7 +13196,7 @@ function App() {
       color: "#fff"
     }
   }, "🔄 Réinitialiser la classe"), React.createElement("button", {
-    className: "ab",
+    className: "ab c2",
     "aria-label": "Se déconnecter",
     "data-nom": "Se déconnecter",
     onClick: function onClick() {
@@ -13084,180 +13217,62 @@ function App() {
       maxWidth: 1400,
       margin: "0 auto"
     }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
-      gap: 8,
-      alignItems: "flex-end"
-    }
-  }, [{
-    k: "mepu",
-    l: "Ministère",
-    w: 130,
-    h: "Sigle du ministère"
-  }, {
-    k: "ire",
-    l: "IRE",
-    w: 130,
-    h: "Nom de l'IRE"
-  }, {
-    k: "dpe",
-    l: "DPE",
-    w: 130,
-    h: "Nom de la DPE"
-  }, {
-    k: "dsee",
-    l: "DSE",
-    w: 130,
-    h: "Nom de la DSEE"
-  }, {
-    k: "ep",
-    l: "E.P.",
-    w: 150,
-    h: "Nom de l'école"
-  }, {
-    k: "annee",
-    l: "Année Scolaire",
-    w: 105,
-    h: "Automatique"
-  }, {
-    k: "lieu",
-    l: "Lieu",
-    w: 130,
-    h: "Ville ou village"
-  }].map(function (_ref147) {
-    var k = _ref147.k,
-      l = _ref147.l,
-      w = _ref147.w,
-      h = _ref147.h;
-    return /*#__PURE__*/React.createElement("label", {
-      key: k,
-      style: {
-        display: "flex",
-        flexDirection: "column",
-        gap: 2
-      }
-    }, /*#__PURE__*/React.createElement("span", {
-      style: cL
-    }, l), /*#__PURE__*/React.createElement("input", {
-      placeholder: h,
-      value: (k === "mepu" ? ministere(header[k]) : header[k]) || "",
-      readOnly: k === "annee",
-      title: k === "annee" ? "Année scolaire automatique" : undefined,
-      onChange: function onChange(e) {
-        return uH(k, e.target.value);
-      },
-      style: _objectSpread(_objectSpread({}, cI), {}, {
-        width: "100%",
-        boxSizing: "border-box"
-      })
-    }));
-  }), /*#__PURE__*/React.createElement("label", {
-    style: {
-      display: "flex",
-      flexDirection: "column",
-      gap: 2
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: cL
-  }, "Appréciations"), /*#__PURE__*/React.createElement("select", {
-    value: header.obs === "abr" || header.obs === "vide" ? header.obs : "",
-    onChange: function onChange(e) {
-      return uH("obs", e.target.value);
-    },
-    style: _objectSpread(_objectSpread({}, cI), {}, {
-      width: "100%"
-    })
-  }, /*#__PURE__*/React.createElement("option", {
-    value: ""
-  }, "En entier (Très bien)"), /*#__PURE__*/React.createElement("option", {
-    value: "abr"
-  }, "Abrégées (TB)"), /*#__PURE__*/React.createElement("option", {
-    value: "vide"
-  }, "Aucune (colonne vide)"))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      flexDirection: "column",
-      gap: 2
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: cL
-  }, "Date"), /*#__PURE__*/React.createElement("div", {
-    style: _objectSpread(_objectSpread({}, cI), {}, {
-      boxSizing: "border-box",
-      minHeight: 26,
-      background: "#f0f8f0",
-      color: "#2d6a4f",
-      fontWeight: 700,
-      fontSize: 11,
-      display: "flex",
-      alignItems: "center"
-    })
-  }, toDay()))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-      gap: 14,
-      marginTop: 10,
-      paddingTop: 10,
-      borderTop: "1px dashed #d4b86a",
-      alignItems: "flex-end"
-    }
-  }, [["gauche", "DSEE"], ["centre", "Directeur"], ["droite", "Chargé de classe"]].map(function (_ref148) {
-    var _sigs$pos, _sigs$pos2;
-    var _ref149 = _slicedToArray(_ref148, 2),
-      pos = _ref149[0],
-      lbl = _ref149[1];
-    return /*#__PURE__*/React.createElement("div", {
-      key: pos,
-      style: {
-        display: "flex",
-        gap: 8,
-        alignItems: "flex-end"
-      }
-    }, /*#__PURE__*/React.createElement("label", {
-      style: {
-        display: "flex",
-        flexDirection: "column",
-        flex: 1,
-        minWidth: 0,
-        gap: 2
-      }
-    }, /*#__PURE__*/React.createElement("span", {
-      style: cL
-    }, lbl), /*#__PURE__*/React.createElement("input", {
-      placeholder: "Titre sous la signature",
-      value: ((_sigs$pos = sigs[pos]) === null || _sigs$pos === void 0 ? void 0 : _sigs$pos.titre) || "",
-      onChange: function onChange(e) {
-        return uSig(pos, "titre", e.target.value);
-      },
-      style: _objectSpread(_objectSpread({}, cI), {}, {
-        width: "100%",
-        boxSizing: "border-box"
-      })
-    })), /*#__PURE__*/React.createElement("label", {
-      style: {
-        display: "flex",
-        flexDirection: "column",
-        flex: 1,
-        minWidth: 0,
-        gap: 2
-      }
-    }, /*#__PURE__*/React.createElement("span", {
-      style: cL
-    }, "Nom"), /*#__PURE__*/React.createElement("input", {
-      value: ((_sigs$pos2 = sigs[pos]) === null || _sigs$pos2 === void 0 ? void 0 : _sigs$pos2.nom) || "",
-      onChange: function onChange(e) {
-        return uSig(pos, "nom", e.target.value);
-      },
-      placeholder: pos === "gauche" ? "Nom du DSEE" : pos === "centre" ? "Nom du directeur" : "Nom du maître",
-      style: _objectSpread(_objectSpread({}, cI), {}, {
-        width: "100%",
-        boxSizing: "border-box"
-      })
-    })));
-  })))), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/(function () {
+    var e = React.createElement;
+    var plein = _objectSpread(_objectSpread({}, cI), {}, { width: "100%", boxSizing: "border-box" });
+    var bloc = function (key, lbl, ctl) {
+      return e("label", { key: key, className: "ent-f" }, e("span", { style: cL }, lbl), ctl);
+    };
+    var champ = function (k, l, h) {
+      return bloc(k, l, e("input", {
+        placeholder: h,
+        value: (k === "mepu" ? ministere(header[k]) : header[k]) || "",
+        readOnly: k === "annee",
+        title: k === "annee" ? "Année scolaire automatique" : undefined,
+        onChange: function (ev) { return uH(k, ev.target.value); },
+        style: plein
+      }));
+    };
+    var groupe = function (cls, titre, enfants) {
+      return e("fieldset", { key: cls, className: "ent-g " + cls }, e("legend", null, titre), e("div", { className: "ent-c" }, enfants));
+    };
+    var signataire = function (pos, titre, aide) {
+      var s = sigs[pos] || {};
+      return groupe("ent-sig ent-" + pos, titre, [["titre", "Titre affiché", "Titre sous la signature"], ["nom", "Prénom(s) et nom", aide]].map(function (c) {
+        return bloc(c[0], c[1], e("input", {
+          value: s[c[0]] || "",
+          placeholder: c[2],
+          onChange: function (ev) { return uSig(pos, c[0], ev.target.value); },
+          style: plein
+        }));
+      }));
+    };
+    return e("div", { className: "ent" },
+      groupe("ent-adm", "Administration", [
+        champ("mepu", "Ministère", "Sigle du ministère"),
+        champ("ire", "IRE", "Nom de l'IRE"),
+        champ("dpe", "DPE", "Nom de la DPE"),
+        champ("dsee", "DSE", "Nom de la DSE")
+      ]),
+      groupe("ent-eco", "École", [
+        champ("ep", "E.P.", "Nom de l'école"),
+        champ("lieu", "Lieu", "Ville ou village")
+      ]),
+      groupe("ent-doc", "Année et documents", [
+        champ("annee", "Année scolaire", "Automatique"),
+        e("div", { key: "date", className: "ent-f" }, e("span", { style: cL }, "Date"),
+          e("div", { style: _objectSpread(_objectSpread({}, plein), {}, { minHeight: 26, background: "#f0f8f0", color: "#2d6a4f", fontWeight: 700, display: "flex", alignItems: "center" }) }, toDay())),
+        bloc("obs", "Appréciations", e("select", {
+          value: header.obs === "abr" || header.obs === "vide" ? header.obs : "",
+          onChange: function (ev) { return uH("obs", ev.target.value); },
+          style: plein
+        }, e("option", { value: "" }, "En entier (Très bien)"), e("option", { value: "abr" }, "Abrégées (TB)"), e("option", { value: "vide" }, "Aucune (colonne vide)")))
+      ]),
+      e("div", { className: "ent-titre" }, "Signatures"),
+      signataire("gauche", "DSE", "Prénom et Nom du DSE"),
+      signataire("centre", "Directeur", "Prénom et Nom du Directeur"),
+      signataire("droite", "Chargé de classe", "Prénoms et Nom du Maître/Maîtresse"));
+  })())), /*#__PURE__*/React.createElement("div", {
     className: "ct"
   }, aTab === "saisie" && /*#__PURE__*/React.createElement(SaisieTab, {
     addMany: addMany,
